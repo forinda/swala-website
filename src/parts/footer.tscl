@@ -16,6 +16,7 @@
         <li><a href="/guide/using">Using swala</a></li>
         <li><a href="/guide/keys">Keys</a></li>
         <li><a href="/guide/plugins">Plugins</a></li>
+        <li><a href="/how-it-works/editor-core">How it works</a></li>
       </ul>
     </nav>
     <nav aria-label="Project">
