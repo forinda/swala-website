@@ -1,0 +1,12 @@
+# AGENTS.md
+
+The docs site for swala (https://github.com/forinda/swala), served at https://swala.forinda.org/ by Netlify. Same
+toolchain and rules as zui's site (https://github.com/forinda/z-ui-website).
+
+- Pages are markdown under `src/pages/`; the guide's groups are in `src/groups.ts`; frontmatter is checked at build
+  (`src/schemas.ts`) and by `pnpm test` (`tests/rules.ts`).
+- Links between pages are by route from the root (`/guide/keys`), never `.md` files; links into swala's code go to
+  `https://github.com/forinda/swala/blob/main/...`.
+- In prose, write a placeholder like `<file>` inside backticks: bare angle brackets are read as HTML.
+- Before calling work done: `pnpm test`, `pnpm format:check`, `pnpm check`, `pnpm build`.
+- Commits: conventional, with a scope where it helps (`docs:`, `build:`). No AI attribution lines.

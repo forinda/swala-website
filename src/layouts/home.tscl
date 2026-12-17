@@ -1,0 +1,107 @@
+{{--
+  The home page (src/pages/index.md, frontmatter `layout`): the docs theme's header and footer around full-width
+  sections: what swala is (hero), how fast (the benchmarks), then index.md's own Markdown in the slot, and how to help.
+  Numbers come from swala's `zig build bench`: change them together.
+--}}
+@import docsTheme from '@clarusjs/theme-docs/layout.tscl'
+@import { theme } from '~/nav.ts'
+@import '~/styles/docs.css'
+@import '~/styles/home.css'
+@input title: string
+@input path: string = '/'
+@input url: string = ''
+@input description: string = ''
+@import type { Heading } from '@clarusjs/theme-docs/nav.ts'
+@input headings: Heading[] = []
+
+<docsTheme [config]="theme" [title]="title" [path]="path" [url]="url" [description]="description" [headings]="headings">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="release">
+          <a href="https://github.com/forinda/swala/releases">swala v0.4.0</a>
+          <span>Linux (Wayland) today. Windows and macOS with zui v1.0.</span>
+        </p>
+        <h1 id="hero-title">A code editor that is fast everywhere, not only while typing.</h1>
+        <p class="lede">
+          swala is written from scratch in Zig on <a href="https://zui.forinda.org/">zui</a>: its own window system
+          code, renderer, font engine and regex engine. Files of any size open at once, and every action is a command
+          that agents and other programs can run too.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="/guide/install">Install</a>
+          <a class="button" href="https://github.com/forinda/swala">Source on GitHub</a>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <img
+          src="/logo.svg"
+          width="320"
+          height="320"
+          alt="swala's logo: an impala's head with a lightning bolt for its blaze"
+        />
+        <figcaption><em>Swala</em> is Swahili for impala: quick on its feet, and gone before you blink.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band bench" aria-labelledby="bench-title">
+    <div class="wrap split">
+      <div class="section-head">
+        <h2 id="bench-title">Fast, and measured</h2>
+        <p>Every number here comes from <code>zig build bench</code> in the swala repository.</p>
+      </div>
+      <div class="readout" role="group" aria-label="Benchmark results">
+        <table>
+          <caption>
+            swala on a Core i7-1185G7, median. December 2026.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Benchmark</th>
+              <th scope="col">Result</th>
+              <th scope="col">What</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>type_1GB</td>
+              <td>3.5 ms</td>
+              <td>A frame after typing a character in a 1 GB file</td>
+            </tr>
+            <tr>
+              <td>memory_open</td>
+              <td>13 KB</td>
+              <td>Heap with a 1 GB file open: files are mapped, not read</td>
+            </tr>
+            <tr>
+              <td>startup_1MB</td>
+              <td>44 ms</td>
+              <td>Read the font, open a 1 MB file, draw the first frame</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band start" aria-labelledby="what-it-is">
+    <div class="wrap">
+      <div class="prose"><slot /></div>
+    </div>
+  </section>
+
+  <section class="band cta" aria-labelledby="cta-title">
+    <div class="wrap cta-inner">
+      <div>
+        <h2 id="cta-title">Built in the open</h2>
+        <p>swala is pre-1.0 and moving fast. Read the code, pick an issue, or write a plugin.</p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="/guide/building">Build from source</a>
+        <a class="button" href="https://github.com/forinda/swala/issues">Open issues</a>
+        <a class="button" href="/guide/plugins">Plugins</a>
+      </div>
+    </div>
+  </section>
+</docsTheme>

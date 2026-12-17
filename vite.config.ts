@@ -1,0 +1,64 @@
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vite'
+import clarusjs from 'clarusjs/vite'
+import markdown from '@clarusjs/content'
+import { themeDocs } from '@clarusjs/theme-docs/vite.js'
+import { schemas } from './src/schemas.ts'
+import { markdownCopies } from './src/markdown-copies.ts'
+
+// Netlify serves the site at the root of swala.forinda.org (netlify.toml); BASE builds it under a path instead.
+const base = process.env.BASE ?? '/'
+// Where the site is served; the base adds the path.
+const origin = 'https://swala.forinda.org'
+// The site's URL with its base, no trailing slash.
+const site = new URL(base, origin).href.replace(/\/$/, '')
+
+export default defineConfig({
+  base,
+  plugins: [
+    // The sidebar from src/pages (frontmatter `group` + `order`), search, and llms.txt for AI tools.
+    themeDocs({
+      // The footer names the project and the site's licenses (README.md, License).
+      components: { footer: '/src/parts/footer.tscl' },
+      llms: {
+        title: 'swala',
+        summary:
+          'swala: a fast code editor written from scratch in Zig on zui (its own window system code, renderer, font engine and regex engine), built for agents and collaboration.',
+        site,
+      },
+    }),
+    clarusjs({
+      // Moving between pages swaps the page instead of reloading it.
+      fragments: true,
+      // The site's address (under the base): canonical URLs and social cards on every page, and at build sitemap.xml
+      // (dated from git) and robots.txt pointing at it.
+      site: { url: origin, name: 'swala' },
+      // Links off the site (zui's site, GitHub, specs) aren't checked.
+      links: { outside: 'off' },
+      head: {
+        titleTemplate: '%s · swala',
+        tags: [
+          // swala's mark, from the swala repo's assets/logo.svg.
+          ['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }],
+          ['meta', { name: 'theme-color', content: '#fda51d' }],
+        ],
+      },
+      // Markdown pages (src/pages/**/*.md), in the docs layout.
+      sources: [
+        markdown({
+          layout: '/src/layouts/docs.tscl',
+          // ::: tip / ::: warning blocks and > [!NOTE] alerts.
+          container: { tag: 'callout', from: '@clarusjs/theme-docs/callout.tscl' },
+          // A copy button on every code block.
+          copy: { tag: 'copy', from: '@clarusjs/theme-docs/copy.tscl' },
+          // ::: code-group blocks: several files (or versions) as tabs.
+          codeGroups: { tag: 'codeTabs', from: '@clarusjs/theme-docs/code-tabs.tscl' },
+          // Every page's frontmatter is checked (src/schemas.ts).
+          schema: schemas,
+        }),
+      ],
+    }),
+    // Each page as markdown beside its HTML, llms.txt linking those, and pages.json (after the theme's llms.txt).
+    markdownCopies(fileURLToPath(new URL('./src/pages', import.meta.url)), site),
+  ],
+})

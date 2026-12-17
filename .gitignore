@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.clarusjs/
+.netlify/
+*.log
+.superpowers/
+.DS_Store
+.idea/
+*.local
+.claude/settings.local.json

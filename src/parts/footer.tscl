@@ -1,0 +1,45 @@
+{{--
+  The site footer, in place of the theme's (vite.config.ts: themeDocs components.footer): the brand with the theme's
+  line (config.footer, passed in as the slot), link columns, and who made the site, under which licenses.
+--}}
+
+<footer class="site-footer zfoot">
+  <div class="zfoot-grid">
+    <div class="zfoot-brand">
+      <a class="zfoot-logo" href="/"><img src="/logo.svg" width="28" height="28" alt="" />swala</a>
+      <slot />
+    </div>
+    <nav aria-label="Docs">
+      <p>Docs</p>
+      <ul>
+        <li><a href="/guide/install">Installing</a></li>
+        <li><a href="/guide/using">Using swala</a></li>
+        <li><a href="/guide/keys">Keys</a></li>
+        <li><a href="/guide/plugins">Plugins</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Project">
+      <p>Project</p>
+      <ul>
+        <li><a href="https://github.com/forinda/swala/releases">Releases</a></li>
+        <li><a href="https://github.com/forinda/swala/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/forinda/swala/issues">Issues</a></li>
+        <li><a href="/guide/building">Building from source</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Code">
+      <p>Code</p>
+      <ul>
+        <li><a href="https://github.com/forinda/swala">swala</a></li>
+        <li><a href="https://github.com/forinda/swala-plugins">Plugins</a></li>
+        <li><a href="https://zui.forinda.org/">zui</a></li>
+        <li><a href="https://github.com/forinda/swala-website">This site</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="zfoot-legal">
+    <a href="https://github.com/forinda/swala">swala</a> by Felix Orinda. This site:
+    <a href="https://github.com/forinda/swala-website/blob/main/LICENSE">MIT</a>. swala itself:
+    <a href="https://github.com/forinda/swala/blob/main/LICENSE">MIT</a>.
+  </p>
+</footer>
