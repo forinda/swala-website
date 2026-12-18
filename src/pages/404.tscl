@@ -1,0 +1,17 @@
+{{--
+  Every route the site doesn't have. The build writes it as /404 and as 404.html at the root, which Netlify serves,
+  with a 404 status, for any address it has no file for.
+--}}
+@import docsPage from '~/layouts/docs.tscl'
+
+<docsPage title="Page not found" path="/404" description="This page doesn't exist on the swala site.">
+  <h1>Page not found</h1>
+  <p>There's no page at this address. It may have moved, or the link may be mistyped.</p>
+  <ul>
+    <li><a href="/">The home page</a></li>
+    <li><a href="/guide/install">Installing</a></li>
+    <li><a href="/guide/using">Using swala</a></li>
+    <li><a href="/guide/features">Features</a></li>
+    <li>zui, the UI framework under swala, has its own site: <a href="https://zui.forinda.org/">zui.forinda.org</a></li>
+  </ul>
+</docsPage>
