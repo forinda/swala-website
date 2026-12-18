@@ -50,6 +50,7 @@
       <div class="section-head">
         <h2 id="bench-title">Fast, and measured</h2>
         <p>Every number here comes from <code>zig build bench</code> in the swala repository.</p>
+        <a class="see-all" href="/how-it-works/performance">All benchmarks, and how they're run</a>
       </div>
       <div class="readout" role="group" aria-label="Benchmark results">
         <table>

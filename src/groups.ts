@@ -8,6 +8,7 @@ type G = readonly { title: string; icon: GroupIcon }[]
 
 export const sections = {
   guide: 'Guide',
+  'how-it-works': 'How it works',
 } as const
 
 export type SectionKey = keyof typeof sections
@@ -23,4 +24,6 @@ export const groups = {
     // Building swala and making its releases.
     { title: 'Contributing', icon: 'code' },
   ],
+  // How the editor works inside, and how fast it is.
+  'how-it-works': [{ title: 'Internals', icon: 'layers' }],
 } as const satisfies Record<SectionKey, G>
