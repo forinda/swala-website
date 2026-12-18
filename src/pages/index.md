@@ -17,8 +17,8 @@ layout: /src/layouts/home.tscl
 
 ## Get it
 
-Each [release](https://github.com/forinda/swala/releases) has static Linux builds for x86_64 and aarch64: an AppImage, a
-Debian package and an archive. [Installing](/guide/install) says how, checksums first; then
+Each [release](https://github.com/forinda/swala/releases) has Linux builds for x86_64 and aarch64 (glibc 2.31 or later):
+an AppImage, a Debian package and an archive. [Installing](/guide/install) says how, checksums first; then
 [Using swala](/guide/using).
 
 ## License
