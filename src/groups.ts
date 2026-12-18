@@ -21,6 +21,8 @@ export const groups = {
     { title: 'Keys and commands', icon: 'terminal' },
     // Settings, themes and plugins.
     { title: 'Make it yours', icon: 'wrench' },
+    // What swala has built.
+    { title: 'Status', icon: 'book' },
     // Building swala and making its releases.
     { title: 'Contributing', icon: 'code' },
   ],
