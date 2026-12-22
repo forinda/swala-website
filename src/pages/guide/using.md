@@ -10,7 +10,8 @@ order: 2
 ## The window
 
 On GNOME, where apps draw their own window frame, swala's logo, menus, the window's title and the minimize,
-maximize and close buttons share one row; drag its blank space to move the window, double-click it to maximize,
+maximize and close buttons share one row, the buttons on the side and in the order GNOME's button layout sets
+(Tweaks › Windows › Titlebar Buttons); drag its blank space to move the window, double-click it to maximize,
 right-click it for the window menu. Where the desktop draws the frame (KDE), the menus are a row of their own under it.
 Down the left edge, the activity bar's buttons open the Explorer, project Search and the Problems panel (the open ones
 marked), and Settings at the bottom; hover one for its shortcut. Opening a folder shows the explorer, its name at
@@ -18,9 +19,9 @@ the top, with New File, New Folder, Refresh and Collapse All buttons beside it. 
 above the tree, in the selected folder (or a selected file's folder, else the folder's root); slashes make the folders
 on the way (`src/lib/util.ts`); Enter makes it and opens a file, Escape cancels, and a name that's there already, empty,
 absolute, with `..` or through a folder that's a link is said under the field. A double click below the tree's rows starts a new file at the root. Empty
-folders are listed too. Source Control (Ctrl+Shift+G, or its button in the activity bar, which counts the changed files) takes the explorer's place: the repository's changes under "Staged Changes" and "Changes", each with its letter (M modified, A added, D deleted, U untracked, C conflict) and folder; a file chosen opens. The Plugins view (Ctrl+Shift+X, its button counting the updates offered) takes it too: plugins installed and offered, a plugin's details opening in a tab ([Plugins](plugins.md#installing-plugins)). It's read again when it opens, after a save and when the window gets the focus back, never holding up a frame. Ctrl+Alt+A stages the change at the caret (or Review Changes' selected row) and Ctrl+Shift+Alt+A unstages it; Ctrl+K Alt+A and Ctrl+K Shift+Alt+A do a whole file. swala writes git's index itself, under `index.lock` as git does, and stages the file as saved (a file with unsaved edits is refused until it's saved). Review Changes' headers say how many of a file's changes are staged. Each file in the explorer has an icon for its kind (code, text, config, image, script, archive…), folders open or closed. F6 and Shift+F6 move between the explorer, the text, the open panels and the status bar; Escape in the
+folders are listed too. Source Control (Ctrl+Shift+G, or its button in the activity bar, which counts the changed files) takes the explorer's place: the repository's changes under "Staged" and "Unstaged" (each group folds; the arrow, Left and Right), each file with its folder, its lines added and removed (+12 −3: HEAD to the index in Staged, the index to the file in Unstaged) and its letter in color (M modified, A added, D deleted and struck through, U untracked, C conflict); a file chosen opens with its changes. On the row under the pointer or the one selected: ↶ Roll back and + Stage, or − Unstage in Staged; on the groups' headers Unstage all, Roll back all and Stage all. Roll back is asked first: a changed or deleted file gets the index's text back (through its tab when open, saved), an untracked file is deleted. Along its top the branch button names the branch (or the commit, detached) and how far it is from the branch it tracks (↑2 ↓1: commits to push and to pull, as last fetched); beside it Pull fetches the branch's upstream and fast-forwards the branch to it (`pull`; refused, naming the files, when your changes would be lost; a branch that has diverged is said and left to git to merge or rebase), Sync pulls then pushes and says what it will do ("Pull 1, then push 2"; `sync`), with Publish Branch in its place when the branch has no upstream (`publish_branch`: pushed under its name to origin, or to the only remote when there's no origin, and made to track it), and Fetch fetches every remote (`fetch`, Git: Fetch in the palette; Cancel Fetch while it runs, as is the status bar's progress; the other buttons are off meanwhile, saying why). `push` pushes the branch to its upstream (Git: Push in the palette; refused, saying why, when the remote has commits yours doesn't: pull first; `force_push` pushes over the remote's branch only if it's where you last fetched it; git's `push.default` and `push.pushOption` count). Under them "Tracks origin/main · fetched 3 min ago" says what the branch tracks and when it last fetched (`git.autofetch` fetches every 3 minutes in a trusted folder, saying only a failure; tags pointing at what's fetched come too, as `git fetch` brings them (`remote.<name>.tagOpt` `--tags` or `--no-tags` as git reads it; a tag already here is never moved), `fetch.prune` or `remote.<name>.prune` removes the remote branches deleted there (said in the notice), and a remote on this machine (a path or `file://`) is reached through git's own `git-upload-pack` and `git-receive-pack`, only from a trusted folder (that repository's hooks and config would run); SSH remotes go through your own `ssh` (or `GIT_SSH_COMMAND`, `core.sshCommand`, then `GIT_SSH`), its agent and keys, with no prompt: a key to add or a host to accept is said; HTTPS ones ask git's credential helpers (on Windows a helper written as a shell command, `!…`, isn't run), and a folder's own `core.sshCommand` and `credential.helper` count only once it's trusted); the branch button opens the branch picker (also `switch_branch`, Switch Branch… in the palette): type to find a branch, or a new name and Enter to make it from the current one and switch to it. Choosing a branch switches the files and Git's index to it, as `git switch` does; it's refused, naming the files, when your changes to a file it changes would be lost (commit, stash or roll them back first; unsaved edits count too), and the open files it changes are reloaded. A remote branch (origin/feature) is switched to through a local branch of its name, made to track it when there's none. Stashes are listed after the changes under "Stashes" (it folds too), newest first, each by its message and how long ago it was made; on its row Apply (it's kept), Pop (applied and dropped) and Drop (asked first), and the row chosen shows its changes in Review Changes, read-only (`show_stash`). The … menu beside Push has Stash… (a message, "Include untracked files", "Keep staged changes") and Stash Staged (only what's staged). git's own `git stash` does the writing for now, in a trusted folder only (git runs programs a repository's config names), its output in Output's Git channel; a file with unsaved edits stops it (the stash would take the file on disk), the open files are read again after, and a conflict on Apply or Pop is said, the stash kept; git runs only when the repository's work tree and git folder are trusted, not only a folder inside it. A repository with more than one worktree (`git worktree add`) lists them under "Worktrees", each by its folder's name and branch (or commit), the current one checked; one chosen opens its folder in this window, as Open Folder does (unsaved edits asked about first), and one whose folder is gone (prunable, as `git worktree list` says) or locked is said so. Switch Worktree… in the palette (`switch_worktree`) lists them too. The status bar shows the branch on the left, "feat (worktree)" in a linked worktree with the main one's folder in its description; pressed, it opens Switch Worktree… there, else the branch picker. On a branch's row: Merge it into the current branch (fast-forward only for now), Rename it, Delete it (asked first, saying how many of its commits aren't in the current branch); on a remote branch's row (origin/feature), Delete deletes it on the remote it's fetched from, asked first, naming that remote and branch, and refused when it's no longer at the commit you were asked about. The … button at the row's end has Push Tags (`push_tags`: the tags the remote lacks; one it has at another commit is left there) and Remotes… (also `manage_remotes`, Git: Manage Remotes… in the palette): each remote with its fetch and push URLs; type a new name and Enter, then its URL, to add one (a URL that reads as an option or would run a program, such as `ext::` or another remote helper, is refused); on a remote's row Rename it (its remote-tracking branches move and the branches tracking it follow) or Remove it (asked first: its remote-tracking branches go, and branches tracking it stop tracking), as `git remote` does. The Plugins view (Ctrl+Shift+X, its button counting the updates offered) takes it too: plugins installed and offered, a plugin's details opening in a tab ([Plugins](/guide/plugins#installing-plugins)). It's read again when it opens, after a save and when the window gets the focus back, never holding up a frame. Ctrl+Alt+A stages the change at the caret (or Review Changes' selected row) and Ctrl+Shift+Alt+A unstages it; Ctrl+K Alt+A and Ctrl+K Shift+Alt+A do a whole file. swala writes git's index itself, under `index.lock` as git does, and stages the file as saved (a file with unsaved edits is refused until it's saved). Review Changes' headers say how many of a file's changes are staged. Each file in the explorer has an icon for its kind (code, text, config, image, script, archive…), folders open or closed. F6 and Shift+F6 move between the explorer, the text, the open panels and the status bar; Escape in the
 explorer goes back to the text. Along the bottom, the status bar shows the problems' count (click it for the panel) and, on the right, the
-caret's line and column, the tab size, the line ending and the language. The title reads `● file — folder — swala` (the dot while the file has unsaved changes).
+caret's line and column, the tab size, the line ending and the language. The title reads `● file — folder — swala` (the dot while the file has unsaved changes); a file's tab with unsaved changes has a dot where its close button goes, the close button again under the pointer. A binary file (a NUL in its first 8000 bytes, as git decides, or `.gitattributes` marking it `binary`) opens as a page saying it isn't shown, with its size; Open Anyway shows its text. Closing the last tab leaves the editor empty, with the ways in (New File, Open File…, Go to File…) and their keys; Ctrl+N makes an untitled file.
 What swala tells you (a save that failed, a plugin installed, a file that couldn't open) shows in a card in the
 bottom right corner, above the status bar, over the text: information goes after 8 seconds, a warning stays until
 you close it (its × or Escape in the text).
@@ -33,6 +34,7 @@ swala notes.md        # a file (several: the first, the rest named in the window
 swala ~/code/app      # a folder: the project (File › Open Folder… changes it while swala runs)
 swala .               # the folder you're in, as the project
 swala -- -notes.md    # a file whose name starts with -
+swala --wait COMMIT_EDITMSG  # a file, returning once you've closed it (git's editor, below)
 swala --version
 swala --info          # swala, its build and your system, beside the impala (see below)
 swala --help          # every option and environment variable (also -h)
@@ -47,6 +49,22 @@ Palette, then the folders and files you opened lately (the last 10, kept in `$XD
 that's gone is dropped). A file you open inside the folder open isn't listed: the folder is, as other editors list a
 workspace and not its files; a file opened on its own, or from outside the folder, is. Tab moves through them and Enter opens one; a folder opens as the project. swala needs a Wayland desktop session; without one it says what's missing and exits (see
 [Troubleshooting](/guide/troubleshooting)).
+
+### As git's editor
+
+`swala --wait <file>...` opens the files and returns once you've closed every one of their tabs (or the window), exit
+status 0; 1 when one can't be read, 2 for a folder. With a swala already running, they open as tabs there (over its
+`--remote` socket) and `--wait` returns when you close them there; without one, it opens a window of its own, which
+closes once you've closed them (Save Changes? first for any other file with unsaved edits). So git can use it for
+commit, merge and tag messages and an interactive rebase's todo list:
+
+```sh
+git config --global core.editor "swala --wait"   # or GIT_EDITOR="swala --wait"
+```
+
+A commit, merge, tag or squash message (`COMMIT_EDITMSG`, `MERGE_MSG`, `TAG_EDITMSG`, `SQUASH_MSG`) opens as
+git-commit, its `#` comment lines muted; `git-rebase-todo` as git-rebase, each line's command (pick, reword, squash,
+fixup, drop…) colored. Save, then close the tab: git goes on with what you saved.
 
 ## swala --info
 
@@ -75,7 +93,7 @@ in the window, with the window's size (Display) too, and a **Copy** button that 
 - **Find and replace:** Ctrl+F opens the find bar (the selection as its query), Ctrl+H with the replacement field.
   Match case, whole word and regex are toggles in the field (Alt+C, Alt+W, Alt+R). Enter and Shift+Enter (or F3,
   Shift+F3) go to the next and previous match, Alt+Enter selects every match, Ctrl+Alt+Enter replaces all. The count
-  says "3 of 12"; on a big file it counts while the search runs.
+  says "3 of 12"; on a big file it counts while the search runs ("Searching", then "3 of at least 120").
 - **Regular expressions** are swala's own, close to Rust's regex crate: classes `[a-z]`, `\d \w \s`, Unicode
   categories `\p{L}`, groups `(...)`, `(?:...)`, `(?<name>...)`, repetition `* + ? {n,m}` (lazy with `?`), anchors
   `^ $ \b`, flags `(?i)`, `(?m)`, `(?s)`, `(?x)`. No backreferences or lookaround: every search runs in linear time.
@@ -104,7 +122,7 @@ what it did, and each is one undo step.
 swala runs a language server for the files you open and shows what it says: errors and warnings underlined and in
 the gutter (F8 and Shift+F8 go to the next and previous), go to definition (F12), what a name is when the pointer rests
 on it (a card with its signature and documentation, kept open while the pointer is on the name or the card, scrolled
-when long, always within the window; a server's plain text shown as written, not as Markdown; a key hides it, but
+when long, always within the text, never over the panels below it; a server's plain text shown as written, not as Markdown; a key hides it, but
 Ctrl+C with the pointer on it copies; Ctrl+K Ctrl+I shows the same at the caret), and the problems of every open file in a panel (Ctrl+Shift+M focuses it, Ctrl+J shows or hides the bottom panel).
 
 Where the server offers them (Go's items are disabled where it doesn't):
@@ -196,14 +214,12 @@ shell, a container's), and `terminal.default_profile` the one Ctrl+\` and Ctrl+S
 `/etc/shells` lists that are installed are offered (never written into config.json). Terminal: Create New Terminal
 (With Profile)… (`new_terminal_with_profile`) picks one in the palette; its tab shows the profile's name beside the
 title the program sets. A profile whose program isn't there is said, and nothing runs in its place. A folder's own
-profiles (`.swala/config.json`) apply once the folder is trusted, as language servers do. It's drawn in the editor's font and the theme's terminal colors (see [themes](themes.md)), bold and
-italic text drawn heavier and slanted from that font. The cursor takes the shape the program sets (block, bar or
-underline) and blinks when it asks, at your desktop's caret blink pace (not at all when blinking is off). It's drawn in the editor's font and the theme's terminal colors (see [themes](/guide/themes)), bold and
+profiles (`.swala/config.json`) apply once the folder is trusted, as language servers do. It's drawn in the editor's font and the theme's terminal colors (see [themes](/guide/themes)), bold and
 italic text drawn heavier and slanted from that font. The cursor takes the shape the program sets (block, bar or
 underline) and blinks when it asks, at your desktop's caret blink pace (not at all when blinking is off).
 
 The keys go to the shell, Escape, Ctrl+C, Ctrl+W and Ctrl+K included, except the window's own: the palette
-(Ctrl+Shift+P), quick open (Ctrl+P), Ctrl+\` and Ctrl+Shift+\`, Ctrl+Shift+M, Ctrl+Comma, switching tabs, the theme
+(Ctrl+Shift+P), quick open (Ctrl+P), Ctrl+\` and Ctrl+Shift+\`, Ctrl+Shift+M, Ctrl+J (the panel), Ctrl+Comma, switching tabs, zoom (Ctrl+=, Ctrl+-, Ctrl+0, and with Shift the window's), the theme
 picker and project search. Over the terminal, Ctrl+PageDown and Ctrl+PageUp move to the next and previous terminal. F6
 moves on to the next region. Ctrl+Shift+V pastes (bracketed when the program asks for
 it). The wheel and Shift+PageUp/PageDown scroll back through the last 10 MiB of output; typing goes back to the
@@ -227,7 +243,7 @@ it echoes. Linux only.
 ## Syntax highlighting
 
 JSON (`.json`, `.jsonc`), Zig (`.zig`, `.zon`) and Markdown (`.md`, `.markdown`, with code blocks colored in their
-own language), through tree-sitter. A file's language comes from its extension, else its first line (`#!`, an
+own language), through tree-sitter; git's messages and rebase todo lists by a lexer ([As git's editor](#as-gits-editor)). A file's language comes from its extension, else its first line (`#!`, an
 Emacs `-*- mode: x -*-` or a Vim `vim: ft=x` modeline), or from `file_types` in `config.json`. Files over 16 MB
 (`SWALA_SYNTAX_MAX_MB`) and parses that take over 3 seconds (`SWALA_SYNTAX_BUDGET_MS`) are colored by a small lexer
 instead. A grammar that crashed swala isn't run again until you delete its flag in `~/.local/state/swala`.
