@@ -10,7 +10,8 @@ order: 2
 ## The window
 
 On GNOME, where apps draw their own window frame, swala's logo, menus, the window's title and the minimize,
-maximize and close buttons share one row; drag its blank space to move the window, double-click it to maximize,
+maximize and close buttons share one row, the buttons on the side and in the order GNOME's button layout sets
+(Tweaks › Windows › Titlebar Buttons); drag its blank space to move the window, double-click it to maximize,
 right-click it for the window menu. Where the desktop draws the frame (KDE), the menus are a row of their own under it.
 Down the left edge, the activity bar's buttons open the Explorer, project Search and the Problems panel (the open ones
 marked), and Settings at the bottom; hover one for its shortcut. Opening a folder shows the explorer, its name at
@@ -20,7 +21,7 @@ on the way (`src/lib/util.ts`); Enter makes it and opens a file, Escape cancels,
 absolute, with `..` or through a folder that's a link is said under the field. A double click below the tree's rows starts a new file at the root. Empty
 folders are listed too. Source Control (Ctrl+Shift+G, or its button in the activity bar, which counts the changed files) takes the explorer's place: the repository's changes under "Staged Changes" and "Changes", each with its letter (M modified, A added, D deleted, U untracked, C conflict) and folder; a file chosen opens. The Plugins view (Ctrl+Shift+X, its button counting the updates offered) takes it too: plugins installed and offered, a plugin's details opening in a tab ([Plugins](plugins.md#installing-plugins)). It's read again when it opens, after a save and when the window gets the focus back, never holding up a frame. Ctrl+Alt+A stages the change at the caret (or Review Changes' selected row) and Ctrl+Shift+Alt+A unstages it; Ctrl+K Alt+A and Ctrl+K Shift+Alt+A do a whole file. swala writes git's index itself, under `index.lock` as git does, and stages the file as saved (a file with unsaved edits is refused until it's saved). Review Changes' headers say how many of a file's changes are staged. Each file in the explorer has an icon for its kind (code, text, config, image, script, archive…), folders open or closed. F6 and Shift+F6 move between the explorer, the text, the open panels and the status bar; Escape in the
 explorer goes back to the text. Along the bottom, the status bar shows the problems' count (click it for the panel) and, on the right, the
-caret's line and column, the tab size, the line ending and the language. The title reads `● file — folder — swala` (the dot while the file has unsaved changes).
+caret's line and column, the tab size, the line ending and the language. The title reads `● file — folder — swala` (the dot while the file has unsaved changes); a file's tab with unsaved changes has a dot where its close button goes, the close button again under the pointer.
 What swala tells you (a save that failed, a plugin installed, a file that couldn't open) shows in a card in the
 bottom right corner, above the status bar, over the text: information goes after 8 seconds, a warning stays until
 you close it (its × or Escape in the text).
@@ -75,7 +76,7 @@ in the window, with the window's size (Display) too, and a **Copy** button that 
 - **Find and replace:** Ctrl+F opens the find bar (the selection as its query), Ctrl+H with the replacement field.
   Match case, whole word and regex are toggles in the field (Alt+C, Alt+W, Alt+R). Enter and Shift+Enter (or F3,
   Shift+F3) go to the next and previous match, Alt+Enter selects every match, Ctrl+Alt+Enter replaces all. The count
-  says "3 of 12"; on a big file it counts while the search runs.
+  says "3 of 12"; on a big file it counts while the search runs ("Searching", then "3 of at least 120").
 - **Regular expressions** are swala's own, close to Rust's regex crate: classes `[a-z]`, `\d \w \s`, Unicode
   categories `\p{L}`, groups `(...)`, `(?:...)`, `(?<name>...)`, repetition `* + ? {n,m}` (lazy with `?`), anchors
   `^ $ \b`, flags `(?i)`, `(?m)`, `(?s)`, `(?x)`. No backreferences or lookaround: every search runs in linear time.
