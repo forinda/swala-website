@@ -189,7 +189,9 @@ repo builds (`x86_64-linux`, `aarch64-linux`), each at most 32 MiB, the one for 
 queries compiling; and the folder no more than an install takes (128 MiB unpacked, 4096 files and folders). The
 largest grammars fit well: SQL's library is 13.6 MB, C++'s, C#'s and Kotlin's 5–6 MB, each built in seconds. A
 grammar's `source` (`{ "repository": "https://…", "rev": "<40 hex>", "path": "src" }`) is what the repo builds it
-from. Loading a grammar runs its code: check only plugins you would install.
+from. Loading a grammar runs its code: check only plugins you would install. A swala that can't load grammar
+libraries (Windows, a static musl build) says so as a problem for each grammar, so its check never passes: check with
+a release build.
 
 Plugins sit between the machine's settings and yours: a plugin's server replaces the shipped or machine one for its
 language, and yours replaces the plugin's. Two plugins with a server for one language: the first by id is used, and
@@ -270,7 +272,9 @@ marketplace, in the side bar in the explorer's place:
   off), Open README in the Markdown preview, its settings in the settings window), its tags, and a switch turning it
   on or off (`plugins.disabled`). Then two tabs: **General**, its `README.md` and everything it contributes, and
   **Settings**, its settings with their values and where each is set. A plugin from an index other than swala's own
-  is asked about before it installs.
+  is asked about before it installs. A distribution's plugin is offered the index's version whenever the two differ
+  ("Install &lt;name&gt; &lt;version&gt; over the built-in", also under `@updates`): it installs as your copy, which is used
+  over the built-in one.
 
 Settings' sidebar lists the plugins with settings; its **Plugins** row shows this view.
 
@@ -295,7 +299,7 @@ From a terminal: `swala --plugin install <id>`, `swala --plugin update <id>`, `s
 
 The index is `plugins.sources` in config.json, the [plugins repo](https://github.com/forinda/swala-plugins)'s by
 default, fetched over HTTPS at most once a day and kept in `~/.cache/swala/plugins/index.json`;
-`swala --plugin update` always fetches it, and `swala --plugin install <id>` fetches it again when the id isn't in
+`reload_plugins` and `swala --plugin update` always fetch it, and `swala --plugin install <id>` fetches it again when the id isn't in
 the kept one (a plugin published since). Add your own index
 (`https` only) to `sources`; a plugin whose id the plugins repo also has comes from the plugins repo. Plugins from any
 other source are marked "Not reviewed: from &lt;host&gt;" and install only once you confirm. A plugin's grammars and

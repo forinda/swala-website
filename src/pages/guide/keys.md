@@ -26,7 +26,11 @@ The defaults; `keymap.json` changes them ([below](#keymapjson)).
 | `Ctrl+A` | Select all (`select_all`) |
 | `Ctrl+Z` | Undo (`undo`) |
 | `Ctrl+Shift+Z`, `Ctrl+Y` | Redo (`redo`) |
-| `Ctrl+Alt+Up`, `Ctrl+Alt+Down` | A cursor above or below (`add_cursor`) |
+| `Ctrl+Alt+Up`, `Ctrl+Alt+Down`, `Shift+Alt+Up`, `Shift+Alt+Down` | A cursor above or below (`add_cursor`; GNOME takes Ctrl+Alt+Up/Down for workspaces) |
+| `Ctrl+D` | The word at the caret, then each next occurrence added as a selection (`add_next_match`) |
+| `Ctrl+K Ctrl+D` | The last occurrence added moves on to the next (`skip_match`) |
+| Double click, triple click | The word, the line; a drag after a double click extends by words |
+| `Alt`+click | A cursor added there |
 | `Ctrl+C`, `Ctrl+Insert` | Copy |
 | `Ctrl+X`, `Shift+Delete` | Cut |
 | `Ctrl+V`, `Shift+Insert` | Paste |
@@ -68,7 +72,7 @@ The defaults; `keymap.json` changes them ([below](#keymapjson)).
 | `Alt+F5`, `Shift+Alt+F5` | The next, previous change against HEAD: the gutter's bars (`next_change`, `previous_change`) |
 | `Ctrl+Backslash` | The shown file in a new editor group right of the active one, with its own tabs (`split_editor`) |
 | `Ctrl+K V` | The shown Markdown file's preview beside it, following its scroll (`markdown_preview`) |
-| `Ctrl+Shift+V` | The shown Markdown file's preview in its place, or the text again (`markdown_preview_toggle`) |
+| `Ctrl+Shift+V` | The shown Markdown file's preview in its place, or the text again (`markdown_preview_toggle`); the preview stays with that file: another file shown in the group is its text, and only Markdown files have a preview |
 | `Ctrl+1`, `Ctrl+2`, `Ctrl+3`, `Ctrl+4` | The keys to the first to fourth editor group (`focus_group_1` to `focus_group_4`) |
 | `Ctrl+Alt+A`, `Ctrl+Shift+Alt+A` | Stage or unstage the change at the caret, or Review Changes' selected row (`stage_change`, `unstage_change`) |
 | `Ctrl+K Alt+A`, `Ctrl+K Shift+Alt+A` | Stage or unstage the whole file (`stage_file`, `unstage_file`) |
@@ -156,7 +160,7 @@ registers other than `+`, visual block.
 one from below. A key is strokes
 joined by `+` (`ctrl`, `shift`, `alt`, `super`), a chord strokes separated by a space. The value is a command with
 its arguments, one of `save`, `copy`, `cut`, `paste`, `open_find`, `open_replace`, `open_palette`,
-`open_project_search`, `go_to_definition`, `show_hover`, `find_references`, `rename_symbol`, `code_actions`, `trigger_signature_help`, `go_to_symbol`, `go_to_workspace_symbol`, `toggle_outline`, `format_document`, `format_selection`, `toggle_problems`, `toggle_output`, `toggle_terminal`, `new_terminal`, `new_terminal_with_profile`, `toggle_panel`, `toggle_maximized_panel`, `focus_problems`, `focus_explorer`, `zoom_in`, `zoom_out`, `zoom_reset`, `window_zoom_in`, `window_zoom_out`, `window_zoom_reset`, `next_change`, `previous_change`, `show_change`, `open_diff`, `revert_change`, `review_changes`, `stage_change`, `unstage_change`, `stage_file`, `unstage_file`, `split_editor`, `markdown_preview`, `markdown_preview_toggle`, `trigger_completion`, `focus_group_1`, `focus_group_2`, `focus_group_3`, `focus_group_4`, `toggle_tab_moves_focus`, `toggle_conceal`, `show_accessibility_help`, `open_settings`, `select_theme`, `reload_plugins`, `next_tab`, `previous_tab`, `close_tab`, `close_other_tabs`, `close_tabs_to_right`, `close_all_tabs`, `switch_tab`, `switch_tab_back`, `reopen_closed_tab`, `quick_open`, `new_file`, `open_file`, `open_folder`, `toggle_explorer`, `new_file_in_explorer`, `new_folder_in_explorer`, `refresh_explorer`, `collapse_explorer`, `toggle_source_control`, `show_plugins`, `trust_folder`, `restrict_folder`, `show_welcome`, `show_about`, or `null` to unbind:
+`open_project_search`, `go_to_definition`, `show_hover`, `find_references`, `rename_symbol`, `code_actions`, `trigger_signature_help`, `go_to_symbol`, `go_to_workspace_symbol`, `toggle_outline`, `format_document`, `format_selection`, `toggle_problems`, `toggle_output`, `toggle_terminal`, `new_terminal`, `new_terminal_with_profile`, `toggle_panel`, `toggle_maximized_panel`, `focus_problems`, `focus_explorer`, `zoom_in`, `zoom_out`, `zoom_reset`, `window_zoom_in`, `window_zoom_out`, `window_zoom_reset`, `next_change`, `previous_change`, `show_change`, `open_diff`, `revert_change`, `revert_file`, `review_changes`, `stage_change`, `unstage_change`, `stage_file`, `unstage_file`, `split_editor`, `markdown_preview`, `markdown_preview_toggle`, `trigger_completion`, `focus_group_1`, `focus_group_2`, `focus_group_3`, `focus_group_4`, `toggle_tab_moves_focus`, `toggle_conceal`, `show_accessibility_help`, `open_settings`, `select_theme`, `reload_plugins`, `next_tab`, `previous_tab`, `close_tab`, `close_other_tabs`, `close_tabs_to_right`, `close_all_tabs`, `switch_tab`, `switch_tab_back`, `reopen_closed_tab`, `quick_open`, `new_file`, `open_file`, `open_folder`, `toggle_explorer`, `new_file_in_explorer`, `new_folder_in_explorer`, `refresh_explorer`, `collapse_explorer`, `toggle_source_control`, `show_plugins`, `trust_folder`, `restrict_folder`, `show_welcome`, `show_about`, or `null` to unbind:
 
 ```jsonc
 {
