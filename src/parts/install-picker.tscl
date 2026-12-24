@@ -7,7 +7,7 @@
 
 <script lang="ts">
   import { browser, onDispose } from 'clarusjs/runtime'
-  import releases from '../releases.json'
+  import releases from 'virtual:swala-releases'
   import { rewrite, type Arch } from '../install.ts'
 
   const written = releases[0].version
@@ -20,7 +20,10 @@
 
   function apply() {
     const page = document.getElementById('install-picker')?.closest('article, main') ?? document.body
-    for (const code of page.querySelectorAll('pre code')) {
+    // Every command: the blocks, and inline code that is one (it uses $v: the AppImage's run without FUSE), not
+    // the prose's words (`amd64`).
+    for (const code of page.querySelectorAll('code')) {
+      if (!code.closest('pre') && !code.textContent?.includes('$v')) continue
       const walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT)
       for (let n = walk.nextNode() as Text | null; n; n = walk.nextNode() as Text | null) {
         if (!built.has(n)) built.set(n, n.data)

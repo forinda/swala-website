@@ -18,7 +18,13 @@ const CLIENT = join(ROOT, 'dist/client')
 before(() => {
   execFileSync(join(ROOT, 'node_modules/.bin/vite'), ['build', '--logLevel', 'error'], {
     cwd: ROOT,
-    env: { ...process.env, BASE: '/', RELEASES_OFFLINE: '1' },
+    // A release list whose newest differs from the one the page was written with (swala #493): the build's own.
+    env: {
+      ...process.env,
+      BASE: '/',
+      RELEASES_OFFLINE: '1',
+      RELEASES_FILE: join(ROOT, 'tests/fixtures/releases.json'),
+    },
     stdio: ['ignore', 'ignore', 'inherit'],
   })
 })
@@ -124,7 +130,12 @@ test('a copy leaves links inside code alone and makes reference links absolute',
 })
 
 test('the install page is built for the newest release, the picker listing them all; its markdown copy too (swala #493)', () => {
-  const releases = JSON.parse(readFileSync(join(ROOT, 'src/releases.json'), 'utf8')) as { version: string }[]
+  const releases = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/releases.json'), 'utf8')) as { version: string }[]
+  // Not the version the page is written with: only the build puts it in.
+  assert.doesNotMatch(
+    readFileSync(join(PAGES, 'guide/install.md'), 'utf8'),
+    new RegExp(`v=${releases[0]!.version.replaceAll('.', '\\.')}`),
+  )
   const html = readFileSync(join(CLIENT, 'guide/install/index.html'), 'utf8')
   const latest = releases[0]!.version
   assert.match(html, new RegExp(`>${latest.replaceAll('.', '\\.')}</span>`))

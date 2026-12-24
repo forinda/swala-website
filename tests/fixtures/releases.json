@@ -1,0 +1,4 @@
+[
+  { "version": "9.9.9", "date": "2027-01-01", "appimage": true, "deb": true },
+  { "version": "0.1.0", "date": "2026-12-10", "appimage": false, "deb": false }
+]

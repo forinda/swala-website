@@ -5,15 +5,17 @@ import markdown from '@clarusjs/content'
 import { themeDocs } from '@clarusjs/theme-docs/vite.js'
 import { schemas } from './src/schemas.ts'
 import { markdownCopies } from './src/markdown-copies.ts'
-import { writeFileSync } from 'node:fs'
-import { releasesFrom, withLatest } from './src/install.ts'
-import kept from './src/releases.json' with { type: 'json' }
+import { readFileSync, writeFileSync } from 'node:fs'
+import { releasesFrom, withLatest, type Release } from './src/install.ts'
 
 // swala's releases, for the install page (swala #493): GitHub's list, else the one kept in src/releases.json, which a
-// build that got a newer list writes back (commit it). RELEASES_OFFLINE=1 keeps to the file (the tests).
+// build that got a newer list from GitHub writes back (commit it). RELEASES_OFFLINE=1 keeps to the file, and
+// RELEASES_FILE names another (the tests'); neither writes anything.
+const keptFile = new URL('./src/releases.json', import.meta.url)
+const kept = JSON.parse(readFileSync(process.env.RELEASES_FILE ?? keptFile, 'utf8')) as Release[]
 const releases = process.env.RELEASES_OFFLINE ? kept : await releasesFrom(fetch, kept)
-if (JSON.stringify(releases) !== JSON.stringify(kept))
-  writeFileSync(new URL('./src/releases.json', import.meta.url), JSON.stringify(releases, null, 2) + '\n')
+if (!process.env.RELEASES_OFFLINE && !process.env.RELEASES_FILE && JSON.stringify(releases) !== JSON.stringify(kept))
+  writeFileSync(keptFile, JSON.stringify(releases, null, 2) + '\n')
 const latest = releases[0]!.version
 const isInstall = (name: string) => name.replaceAll('\\', '/').endsWith('guide/install.md')
 
@@ -27,6 +29,13 @@ const site = new URL(base, origin).href.replace(/\/$/, '')
 export default defineConfig({
   base,
   plugins: [
+    // The releases as the picker's module (src/parts/install-picker.tscl): the list this build read.
+    {
+      name: 'swala-website:releases',
+      resolveId: (id: string) => (id === 'virtual:swala-releases' ? '\0virtual:swala-releases' : undefined),
+      load: (id: string) =>
+        id === '\0virtual:swala-releases' ? `export default ${JSON.stringify(releases)}` : undefined,
+    },
     // The install page's commands for the newest release, before the Markdown is read.
     {
       name: 'swala-website:latest-release',
