@@ -350,3 +350,26 @@ aside.callout .callout-title {
     grid-column: 1 / -1;
   }
 }
+
+/* The install page's release and architecture picker (src/parts/install-picker.tscl). */
+.install-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0;
+}
+.install-picker label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.install-picker select {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--fg);
+}

@@ -54,8 +54,15 @@ export function copyOf(text: string, site: string): string {
   return `# ${fm.title}\n\n${fm.description}\n\n${absolute(body, site)}\n`
 }
 
-/** The plugin: `site` is the site's URL with its base, no trailing slash. */
-export function markdownCopies(pages: string, site: string): Plugin {
+/**
+ * The plugin: `site` is the site's URL with its base, no trailing slash; `edit` changes a page's text as the build
+ * does (`name` relative to `pages`), so a copy says what its page says.
+ */
+export function markdownCopies(
+  pages: string,
+  site: string,
+  edit: (name: string, text: string) => string = (_, t) => t,
+): Plugin {
   return {
     name: 'z-ui-website:markdown-copies',
     buildApp: {
@@ -66,7 +73,7 @@ export function markdownCopies(pages: string, site: string): Plugin {
         const byUrl = new Map<string, string>()
         for (const file of mdUnder(pages).sort()) {
           const name = relative(pages, file).replaceAll('\\', '/')
-          const text = readFileSync(file, 'utf8')
+          const text = edit(name, readFileSync(file, 'utf8'))
           const fm = frontmatter(text)
           const target = join(out, name)
           mkdirSync(dirname(target), { recursive: true })

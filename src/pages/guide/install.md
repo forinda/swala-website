@@ -5,15 +5,20 @@ group: "Start"
 order: 1
 ---
 
+@import installPicker from '/src/parts/install-picker.tscl'
+
 # Installing
 
 Each [release](https://github.com/forinda/swala/releases) has Linux builds for x86_64 and aarch64 (glibc 2.31 or later,
 no other libraries: Ubuntu 20.04, Debian 11, Fedora 32 and since, with a Wayland or X11 desktop; not musl systems such as
-Alpine, where you [build it](/guide/building)), as an AppImage, a Debian package and an archive. The
-examples are for x86_64 (for aarch64, write `aarch64` in its place, and `arm64` for `amd64`):
+Alpine, where you [build it](/guide/building)), as an AppImage, a Debian package and an archive. Pick the
+release and the architecture, and every command below is written for them (without JavaScript: the newest release,
+x86_64; for aarch64 write `aarch64` in its place, and `arm64` for `amd64`):
+
+<installPicker />
 
 ```sh
-v=0.1.0  # the release you want (AppImages and .debs from the release after v0.1.0)
+v=0.8.0  # the release you want (AppImages and .debs from the release after v0.1.0)
 curl -fLO https://github.com/forinda/swala/releases/download/v$v/SHA256SUMS
 ```
 
