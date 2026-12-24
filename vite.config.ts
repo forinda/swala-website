@@ -5,6 +5,17 @@ import markdown from '@clarusjs/content'
 import { themeDocs } from '@clarusjs/theme-docs/vite.js'
 import { schemas } from './src/schemas.ts'
 import { markdownCopies } from './src/markdown-copies.ts'
+import { writeFileSync } from 'node:fs'
+import { releasesFrom, withLatest } from './src/install.ts'
+import kept from './src/releases.json' with { type: 'json' }
+
+// swala's releases, for the install page (swala #493): GitHub's list, else the one kept in src/releases.json, which a
+// build that got a newer list writes back (commit it). RELEASES_OFFLINE=1 keeps to the file (the tests).
+const releases = process.env.RELEASES_OFFLINE ? kept : await releasesFrom(fetch, kept)
+if (JSON.stringify(releases) !== JSON.stringify(kept))
+  writeFileSync(new URL('./src/releases.json', import.meta.url), JSON.stringify(releases, null, 2) + '\n')
+const latest = releases[0]!.version
+const isInstall = (name: string) => name.replaceAll('\\', '/').endsWith('guide/install.md')
 
 // Netlify serves the site at the root of swala.forinda.org (netlify.toml); BASE builds it under a path instead.
 const base = process.env.BASE ?? '/'
@@ -16,6 +27,12 @@ const site = new URL(base, origin).href.replace(/\/$/, '')
 export default defineConfig({
   base,
   plugins: [
+    // The install page's commands for the newest release, before the Markdown is read.
+    {
+      name: 'swala-website:latest-release',
+      enforce: 'pre',
+      transform: (code: string, id: string) => (isInstall(id) ? withLatest(code, latest) : undefined),
+    },
     // The sidebar from src/pages (frontmatter `group` + `order`), search, and llms.txt for AI tools.
     themeDocs({
       // The footer names the project and the site's licenses (README.md, License).
@@ -66,6 +83,8 @@ export default defineConfig({
       ],
     }),
     // Each page as markdown beside its HTML, llms.txt linking those, and pages.json (after the theme's llms.txt).
-    markdownCopies(fileURLToPath(new URL('./src/pages', import.meta.url)), site),
+    markdownCopies(fileURLToPath(new URL('./src/pages', import.meta.url)), site, (name, text) =>
+      isInstall(name) ? withLatest(text, latest) : text,
+    ),
   ],
 })

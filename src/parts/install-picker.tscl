@@ -1,0 +1,84 @@
+{{--
+  The install page's release and architecture (swala #493): two selects over the page's commands, which the build
+  wrote for the newest release on x86_64 (vite.config.ts). A choice rewrites every command's text in place, so the
+  copy buttons copy what's shown, hides the AppImage and Debian sections for a release without those files, and is
+  kept in localStorage. Without JavaScript the page reads as built: the newest release, x86_64.
+--}}
+
+<script lang="ts">
+  import { browser, onDispose } from 'clarusjs/runtime'
+  import releases from '../releases.json'
+  import { rewrite, type Arch } from '../install.ts'
+
+  const written = releases[0].version
+  const key = 'swala-install'
+  let version = state(written)
+  let arch = state<Arch>('x86_64')
+  // Each text node's text as built, so a choice is always made from it.
+  const built = new WeakMap<Text, string>()
+  const sections = { appimage: 'appimage', deb: 'debian-and-ubuntu' } as const
+
+  function apply() {
+    const page = document.getElementById('install-picker')?.closest('article, main') ?? document.body
+    for (const code of page.querySelectorAll('pre code')) {
+      const walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT)
+      for (let n = walk.nextNode() as Text | null; n; n = walk.nextNode() as Text | null) {
+        if (!built.has(n)) built.set(n, n.data)
+        const text = rewrite(built.get(n)!, written, { version, arch })
+        if (n.data !== text) n.data = text
+      }
+    }
+    const release = releases.find((r) => r.version === version) ?? releases[0]
+    for (const [has, id] of Object.entries(sections)) {
+      const head = document.getElementById(id)
+      if (!head) continue
+      const shown = release[has as keyof typeof sections]
+      head.hidden = !shown
+      for (
+        let el = head.nextElementSibling;
+        el instanceof HTMLElement && el.tagName !== 'H2';
+        el = el.nextElementSibling
+      )
+        el.hidden = !shown
+    }
+  }
+
+  function pick(v: string, a: string) {
+    version = releases.some((r) => r.version === v) ? v : written
+    arch = a === 'aarch64' ? 'aarch64' : 'x86_64'
+    try {
+      localStorage.setItem(key, JSON.stringify({ version, arch }))
+    } catch {}
+    apply()
+  }
+
+  if (browser) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) ?? 'null')
+      if (saved && releases.some((r) => r.version === saved.version)) version = saved.version
+      if (saved?.arch === 'aarch64') arch = 'aarch64'
+    } catch {}
+    const frame = requestAnimationFrame(apply)
+    onDispose(() => cancelAnimationFrame(frame))
+  }
+</script>
+
+<div id="install-picker" class="install-picker" role="group" aria-label="Commands for">
+  <label>
+    Release
+    <select (change)="pick($event.target.value, arch)">
+      @for (r of releases; track r.version) {
+        <option [value]="r.version" [selected]="r.version === version">
+          v{{ r.version }}@if (r.version === written) { (latest)} · {{ r.date }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    Architecture
+    <select (change)="pick(version, $event.target.value)">
+      <option value="x86_64" [selected]="arch === 'x86_64'">x86_64</option>
+      <option value="aarch64" [selected]="arch === 'aarch64'">aarch64 (arm64)</option>
+    </select>
+  </label>
+</div>
