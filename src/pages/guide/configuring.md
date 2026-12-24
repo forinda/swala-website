@@ -48,9 +48,44 @@ opens. Trusted folders are kept in `~/.local/state/swala/trusted.txt` (`$XDG_STA
 a folder trusted trusts those inside it. The `trust_folder` and `restrict_folder` commands (the palette) change it.
 The rest of a folder's settings (tab width, languages, file types, theme, font) apply either way.
 
-A change is saved at once into your `config.json`: only that key, set where it is or added after the last one, so
-your other settings and comments stay. A `config.json` of yours that can't be read is never written over: the
-window says so and offers to open it.
+With a folder open the settings have two tabs, User and Folder. User shows and changes your own settings, a row the
+folder sets too noting "this folder sets its own". Folder shows what's in force in that folder: "Set by this folder"
+for its own settings, "Inherited: set by you" (or built in, shipped) for the rest. Its changes and Reset go to the
+folder's `.swala/config.json`, made when first needed; a `.swala` that's a link isn't written through. While the
+folder isn't trusted, the settings that run programs are off on its tab, each saying why. A hand edit of the folder's
+`.swala/config.json` applies at the next reload (a change in the settings, to your `config.json`, or the folder opened
+again).
+
+A change is saved at once into the tab's `config.json`: only that key, set where it is or added after the last one,
+so the other settings and comments stay. A `config.json` that can't be read is never written over: the window says
+so and offers to open it.
+
+### Launch configurations
+
+A folder's debug configurations are in `.swala/launch.json`, as VS Code's `launch.json` (Open launch.json in the
+palette makes one):
+
+```jsonc
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Run tests", "type": "lldb-dap", "request": "launch",   // request: launch or attach
+      "program": "${workspaceFolder}/zig-out/bin/test", "args": [], "cwd": "${workspaceFolder}" },
+    { "name": "Attach", "type": "debugpy", "request": "attach",
+      "debugServer": 5678 }                                             // an adapter already listening on 127.0.0.1
+  ]
+}
+```
+
+`name`, `type` (a debugger a plugin brings, [Plugins](/guide/plugins)) and `request` are needed; every other key is the
+debugger's own and is sent to it as written, each string's variables filled in: `${workspaceFolder}`,
+`${workspaceFolderBasename}`, `${file}`, `${fileBasename}`, `${fileBasenameNoExtension}`, `${fileDirname}`,
+`${fileExtname}`, `${relativeFile}`, `${relativeFileDirname}`, `${lineNumber}`, `${selectedText}`, `${pathSeparator}`,
+`${userHome}` and `${env:NAME}`. A configuration using another (`${input:…}`, `${command:pickProcess}`) is refused,
+naming it; `compounds`, `inputs`, `preLaunchTask` and `postDebugTask` are passed over for now. The file is read when
+it's used, at most 1 MiB; one that isn't JSON is refused with its line and column, a configuration that isn't one is
+left out. A folder's configurations name programs to run: they start only once you trust the folder (listed meanwhile
+as "Needs a trusted folder"). A plugin's own configurations (Debug the file) start either way.
 
 ## config.json
 
@@ -84,6 +119,7 @@ isn't JSON is left out whole, and the layers below it still apply.
   "terminal.default_profile": "fish",  // null: $SHELL
   "window_zoom": 100,                  // the whole window, 50 to 300%
   "keymap_preset": "vscode",           // vscode, jetbrains or sublime
+  "pipe": "off",                       // pipe_selections: off, user, or agents too
   "icon_set": "",                      // file icons: "" swala's, or a plugin's set
   "tab_width": 4,                      // 1 to 16
   "line_numbers": true,
@@ -107,12 +143,12 @@ isn't JSON is left out whole, and the layers below it still apply.
 | Setting | Default | What |
 |---|---|---|
 | `font` | `"monospace"` | The text's font families in order, comma-separated (`SWALA_FONT` wins over it); the interface doesn't use them |
-| `ui_font` | `null` | The interface's fonts (menus, panels, dialogs, settings), as `font`; `null` draws it in the bundled Inter on every system. Characters Inter lacks come from the system's sans fonts when swala has read its font list (a `font` naming a family, or the font picker), else the bundled JetBrains Mono: never the editor's `font` unless `ui_font` names it |
+| `ui_font` | `null` | The interface's fonts (menus, panels, dialogs, settings), as `font`; `null` draws it in the bundled Inter on every system. Characters Inter lacks come from the system's sans fonts when swala has read its font list (a `font` naming a family, or the font picker), else the bundled JetBrains Mono: never the editor's `font` unless `ui_font` names it. The settings window has it under Appearance; `select_ui_font` (Preferences: Interface Font) and `select_font` pick either from the palette |
 | `ui_font_size` | `null` | The interface's text size, 6 to 72 (headings and small text in proportion); `null`, 14 |
 | `theme` | `"default"` | a theme, drawn light or dark as your desktop's color scheme says: `default` (swala's pair: `vscode`, VS Code's Dark Modern and Light Modern colors, raised where they don't read at 4.5:1; swala isn't VS Code), `zui` (the toolkit's own pair, the default before 0.3.0), `dark` or `light` (always that one of `zui`), or a theme's `<name>` (one may inherit `vscode-dark` or `vscode-light`); `{ "light": "<name>", "dark": "<name>" }` picks one for each |
 | `font_size` | `14` | The text's size in logical pixels, 6 to 72; Ctrl+= and Ctrl+- zoom it for the run |
 | `terminal.font` | `null` | The integrated terminal's fonts, as `font`; `null` draws it in the editor's font, following it when that changes. A family that isn't installed: the editor's, warned of in the log |
-| `terminal.font_size` | `null` | The terminal's text size, 6 to 72; `null`, the editor's. Ctrl+= and Ctrl+- zoom it with the text |
+| `terminal.font_size` | `null` | The terminal's text size, 6 to 72; `null`, the editor's. Ctrl+= and Ctrl+- with the terminal's keys zoom it on its own |
 | `terminal.profiles` | `{}` | Programs a terminal can run, by name: `path` (absolute, or a name found on `PATH`), `args`, `env` (a `null` value unsets), `cwd`. A higher layer's profile of the same name replaces one below; `null` takes it out. None set: the shells in `/etc/shells` that are installed. A folder's own apply once it's trusted |
 | `terminal.default_profile` | `null` | The profile Ctrl+\` and Ctrl+Shift+\` open; `null`, `$SHELL` (else `/bin/sh`). A folder's own applies once it's trusted |
 | `window_zoom` | `100` | The whole window's zoom in percent, 50 to 300; Ctrl+Shift+= and Ctrl+Shift+- zoom it for the run |
@@ -127,7 +163,7 @@ isn't JSON is left out whole, and the layers below it still apply.
 | `linters` | none | Plugins' linters per language: `false` runs none, a list of names (or `<plugin>:<name>`) only those |
 | `formatters` | none | The formatter per language when plugins give several: its name or `<plugin>:<name>` |
 | `file_types` | none | A file name's extension (with its dot) or whole name → a language |
-| `language_servers` | `zls` for Zig, when on `PATH` | By [language id](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocumentItem): `command` (the program and its arguments), `file_types` and `settings` (sent to it as `initializationOptions`), `binary` (its program: `path`, `args`, `env`, `ignore_system_path`; [above](/guide/using#language-servers)); `null` turns one off; a string picks a plugin's server (`"rust": "rust:rust-analyzer"`) |
+| `language_servers` | `zls` for Zig, when on `PATH` | By [language id](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocumentItem): `command` (the program and its arguments), `file_types` and `settings` (sent to it as `initializationOptions`), `binary` (its program: `path`, `args`, `env`, `ignore_system_path`; [above](/guide/using#language-servers)); `null` turns one off; a string picks a plugin's server (`"rust": "rust:rust-analyzer"`). A plugin's add-on servers (Emmet's) run beside the one set here ([Plugins](/guide/plugins)) |
 | `plugins` | `{ "disabled": [], "sources": [...] }` | `disabled`: plugins turned off by id, still installed; `sources`: the indexes plugins are installed from; `suggest`: false stops suggestions ([Plugins](/guide/plugins)) |
 | `env` | none | Variables for the programs swala starts (language servers), over your login shell's: `{ "RUST_LOG": "info" }`; `null` unsets one. In a folder's own settings, only once you trust it |
 

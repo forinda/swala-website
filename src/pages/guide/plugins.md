@@ -10,7 +10,7 @@ order: 3
 A plugin is a folder holding a `plugin.json`, named for its id: `~/.local/share/swala/plugins/<id>/`
 (`$XDG_DATA_HOME/swala/plugins/` when that's set), or a distribution's in `swala/plugins/` in each of
 `$XDG_DATA_DIRS`; the same id in both, yours is used. Install them from the Plugins view ([Installing
-plugins](#installing-plugins)), or add the folder yourself and start swala again. A plugin brings language servers, grammars, file types, themes and icon
+plugins](#installing-plugins)), or add the folder yourself and start swala again. A plugin brings language servers, debuggers, grammars, file types, themes and icon
 sets for now (formatters and linters come later):
 
 ```jsonc
@@ -38,6 +38,13 @@ sets for now (formatters and linters come later):
       { "name": "clippy", "languages": ["rust"], "when": "save",  // open, save or both (the default)
         "command": ["lint", "--format=short", "{file}"],         // {file}: the saved file; without it, the text on stdin
         "pattern": "^[^:]+:(?<line>\\d+):(?<column>\\d+): (?<severity>\\w+): (?<message>.*)$" }
+    ],
+    "debuggers": [
+      { "type": "lldb-dap", "title": "LLDB", "languages": ["rust", "c"], // launch.json's "type"
+        "command": ["lldb-dap"],         // on PATH, or "bin/<name>"; speaks the Debug Adapter Protocol on stdin/stdout
+        "install_hint": "apt install lldb",
+        "configurations": [              // offered for the shown file's language
+          { "name": "Debug the file", "request": "launch", "program": "${fileDirname}/${fileBasenameNoExtension}" } ] }
     ],
     "formatters": [
       { "name": "rustfmt", "languages": ["rust"],  // "formatters": { "rust": "rust:rustfmt" } picks one of several
@@ -79,7 +86,8 @@ An icon set's `globs` are rules tried in order before its maps. Each is gitignor
 open: `*`, `?`, `[a-z]`, `**` for any number of folders. A rule without a `/` matches the name at any depth, a leading
 `/` anchors it to the folder's root, and a trailing `/` (or `"kind": "folder"`) takes folders only; `"kind": "file"`
 files only. A rule with a `/` inside matches at any depth too (`src/components` is `**/src/components`). A set takes at
-most 1,024 rules and 4,096 entries in each map; the rest are left out, warned.
+most 1,024 rules and 4,096 entries in each map; the rest are left out, warned. `languages` finds a file's language as
+the editor does: config.json's `file_types` first (`"Zonfile": "zig"` gets the set's `zig` icon), then its name.
 
 A language server is found on `PATH` first, then as `bin/<name>` in the plugin's folder. With a `download` for this
 system (`linux-x86_64`, `linux-aarch64`), a bar over the editor offers it the first time a file of its language opens:
@@ -116,6 +124,13 @@ The file is checked against its SHA-256 again as it's unpacked. Once it's instal
 server is running; one that didn't start (a folder mounted `noexec`, say) is said apart, with the log saying why.
 `url` must be `https://`, and a bad entry is left out with a warning in the log.
 
+One language has one server, the first plugin's by id (another plugin's server for it is left out, warned in the
+log; config.json picks one). A server that says `"role": "add-on"` runs beside it instead (Emmet's beside CSS's, at
+most 4 a file): it's told of the file and its edits, its diagnostics are kept apart from the main server's and its completions are merged with the main server's; hover, definitions, references, renames, formatting and
+code actions only ever go to the main server. One picked in config.json as a language's own server
+(`"css": "emmet:emmet-language-server-css"`) runs as that alone, and one whose plugin is turned off stops.
+`"role": "main"` is the default.
+
 A server whose program is a Node.js script says `"runtime": "node"`. swala then runs the plugin's own copy with
 Node.js: the `node` on `PATH` when it's version 22.22.2 or later (typescript-language-server 6.1.0's minimum,
 compared whole), else swala's own. When there's neither, the bar offers to download Node.js (a pinned release from
@@ -143,6 +158,14 @@ The pattern is swala's regex with named groups:
 A new run's problems replace the last run's. Each run has 5 seconds, and its exit code doesn't matter. A run still
 going when the next one is due is run again once it ends. A result for text changed since its run began is dropped.
 The `linters` setting turns them off per language. Linters run only on files in a trusted folder, open or not: many read the config beside the file as code. A file opened before its folder was trusted is linted once it is. A linter turned off while it runs has its result dropped.
+
+A debugger (`debuggers`) is a debug adapter: a program speaking the [Debug Adapter
+Protocol](https://microsoft.github.io/debug-adapter-protocol/) on stdin and stdout, started for launch configurations of
+its `type` ([Launch configurations](/guide/configuring#launch-configurations)); the first enabled plugin's by id when two
+bring the same type. `runtime: "node"` runs its own copy with Node.js, as a language server's. Its `configurations`
+(at most 8, each a one-line `name` and `request` launch or attach; its `type` the debugger's) are offered for files of
+its `languages` after the folder's own, and run in a folder not trusted too. One not installed says its
+`install_hint`; downloading one comes later.
 
 A formatter is given the file's text on stdin and writes the formatted text on stdout, run in the folder open. It has
 5 seconds, and its output may be at most 8 times the input and 16 MiB. A non-zero exit, or output that isn't UTF-8,
@@ -275,6 +298,10 @@ marketplace, in the side bar in the explorer's place:
   is asked about before it installs. A distribution's plugin is offered the index's version whenever the two differ
   ("Install &lt;name&gt; &lt;version&gt; over the built-in", also under `@updates`): it installs as your copy, which is used
   over the built-in one.
+- A plugin that brings file icons has **Use as file icons** in its details (pressed while its set is in use), and one
+  that brings themes **Use theme…** (the theme picker over its themes alone): each writes `icon_set` or `theme` to
+  your config.json. Installing or turning one on asks in a notice: "Use Vivid's file icons?" (Use, Not Now). With
+  the plugin whose set is in use turned off or removed, swala's own icons are drawn, and that's said.
 
 Settings' sidebar lists the plugins with settings; its **Plugins** row shows this view.
 
