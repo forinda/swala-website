@@ -121,10 +121,11 @@ by a test.
 - **Several files** (chosen in a file manager): swala opens the first and a bar above the text names the others,
   which screen readers read as a status. Its close button or Escape in the text closes it.
 - **Window size:** at least 240 by 120 pixels, so the find bar's controls stay inside.
-- **No Wayland session?** swala says what's missing, on stderr, and exits with status 1: `XDG_RUNTIME_DIR` not set
-  (over SSH, in a TTY or a container) while `WAYLAND_DISPLAY` isn't an absolute path, `WAYLAND_DISPLAY` not set and
-  nothing at `wayland-0` (an X11 session; with it unset swala tries `wayland-0`, as libwayland does), no socket
-  where it points, or a compositor that stopped answering. Each message says what to do on a second line.
+- **No Wayland session?** swala opens on the X server `DISPLAY` names (zui v0.13; `ZUI_BACKEND=x11` or `wayland`
+  forces one). With neither, it says what's missing, on stderr, and exits with status 1: `XDG_RUNTIME_DIR` not set
+  (over SSH, in a TTY or a container) while `WAYLAND_DISPLAY` isn't an absolute path, neither `WAYLAND_DISPLAY` (and
+  nothing at `wayland-0`, which swala tries as libwayland does) nor `DISPLAY` set, no socket where it points, a
+  compositor that stopped answering, or an X server that won't open. Each message says what to do on a second line.
 
 ## Settings
 

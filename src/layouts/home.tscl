@@ -20,7 +20,7 @@
       <div class="hero-copy">
         <p class="release">
           <a href="https://github.com/forinda/swala/releases">swala v0.4.0</a>
-          <span>Linux (Wayland) today. Windows and macOS with zui v1.0.</span>
+          <span>Linux (Wayland or X11) today. Windows and macOS with zui v1.0.</span>
         </p>
         <h1 id="hero-title">A code editor that is fast everywhere, not only while typing.</h1>
         <p class="lede">
