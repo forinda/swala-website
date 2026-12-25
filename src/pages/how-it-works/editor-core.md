@@ -290,8 +290,9 @@ than without (release build, 1920×1080).
 
 ## Project search
 
-Ctrl+Shift+F opens a panel below the text that searches every file in the project's folder. With a
-one-line selection, the selection is the query; otherwise the last query is selected, ready to type over.
+Search is a view in the side bar, in the explorer's place: Ctrl+Shift+F or the activity bar's Search button shows
+it and puts the keys in its query. It searches every file in the project's folder. With a one-line selection, the
+selection is the query; otherwise the last query is selected, ready to type over.
 
 - **Which files:** those ripgrep would search, nearly. `.gitignore`, `.ignore` and `.git/info/exclude` are honored, and
   so is your global ignore file, below all of them: git's `core.excludesFile`, else `$XDG_CONFIG_HOME/git/ignore`.
@@ -309,6 +310,8 @@ one-line selection, the selection is the query; otherwise the last query is sele
 - **Results** stream in as worker threads find them, grouped by file, each with its line. Typing starts a new search
   and stops the old one, so the window never waits. Files you have open are searched as you see them, unsaved edits
   included.
+- **Results as a tree:** each file a row (its name, folder and count) with its matches under it; Left and Right
+  fold and unfold a file.
 - **Open a result:** Up and Down move through the matches, Enter (or a click) opens the file with the match
   selected. Files you open stay open, with their edits, when you move to another.
 - **Replace across files:** type a replacement and every row shows the change next to the match (`$1` and
@@ -318,11 +321,11 @@ one-line selection, the selection is the query; otherwise the last query is sele
 
 | Keys | Where | Does |
 |---|---|---|
-| Ctrl+Shift+F | anywhere | open the panel |
+| Ctrl+Shift+F | anywhere | show Search and put the keys in its query |
 | Up, Down | query | previous, next match |
 | Enter | query | open the selected match |
 | Ctrl+Alt+Enter | query, replacement | replace all |
-| Escape | panel | close it and stop the search |
+| Escape | Search | the keys back to the text; Search stays open, with its query and results |
 
 Agents use the same search: `search_project` (`query`, `regex`, `case_sensitive`, `whole_word`, `files`) starts
 it and returns at once. `project_results` answers with the matches so far (path, line, column and text), `searched`
