@@ -124,8 +124,14 @@ in the window, with the window's size (Display) too, and a **Copy** button that 
   Replace all changes every match, one undo step per file; a file changed since the search is left alone and
   counted. At most 10,000 matches are listed.
 - **Undo and redo:** Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y. Each edit command is one step.
-- **The command palette:** Ctrl+Shift+P lists every command that needs no arguments by its title ("Select All
-  Matches", with its shortcut), filtered as you type.
+- **The palette:** one box, whose list the first character of what's typed picks, as VS Code's quick open:
+  nothing, the folder's files (Ctrl+P); `>` the commands (Ctrl+Shift+P: every command that needs no arguments by its
+  title, "Select All Matches", with its shortcut); `:` a line, `:12` or `:12:5` (Ctrl+G: the line shown as you type,
+  the caret moved on Enter, Escape scrolling back; past the end, the last line or the line's end); `@` the file's
+  symbols (Ctrl+Shift+O); `#` the workspace's (Ctrl+T); `?` these prefixes, one chosen opening its list. Each key
+  opens the box with its prefix typed, and typing or deleting one switches the list at once (a screen reader hears
+  the list's name). With no folder open, or no language server for `@` and `#`, the list's one row says so, and `:`
+  still goes to a line of the file shown. The other pickers (themes, fonts, profiles) are lists of their own.
 - **Context menus:** a right click on the text opens its menu at the pointer (Shift+F10 or the Menu key, under the
   text): Cut, Copy, Paste; Go to Definition, Find References, Rename Symbol…, Code Actions…, Format Document; Stage
   Change, Roll Back Change. A right click outside the selection moves the caret there first; one inside keeps it.
@@ -167,6 +173,14 @@ Markdown cells), kept open while the pointer is on the name or the card, scrolle
 when long, always within the text, never over the panels below it; a server's plain text shown as written, not as Markdown; a key hides it, but
 Ctrl+C with the pointer on it copies; Ctrl+K Ctrl+I shows the same at the caret), and the problems of every open file in a panel (Ctrl+Shift+M focuses it, Ctrl+J shows or hides the bottom panel).
 
+**TypeScript's version.** For TypeScript and JavaScript files the status bar shows the TypeScript in use beside the
+server ("TS 5.9.3"; "TS 7" for TypeScript 7's own server), its description saying where it comes from: the project's
+(`node_modules/typescript`), swala's, or the settings'. Pressed, or TypeScript: Select TypeScript Version… in the palette
+(`select_typescript_version`), it lists swala's version (once swala has downloaded its typescript-language-server), the project's when the folder has one (TypeScript 6 and older
+through its tsserver, 7 and newer through its native `tsc --lsp` (npm's `@typescript/typescript-<system>` package, no Node.js)) and TypeScript 7, the one in force
+marked. The choice is the folder's, written into its `.swala/config.json`, and its servers start again with it, no
+restart of swala needed. An untrusted folder can't choose (its `language_servers` aren't read until it's trusted); the status bar's version is left out when the bar is too narrow for it.
+
 **The bottom panel** holds Problems (its tab counting them, "Problems (3)"), References while there are some,
 Output, Terminal, the Debug Console once a session has started and each plugin's panel:
 a tab each along its top, one showing at a time. The shown panel's own buttons sit at the strip's end (Output's
@@ -202,8 +216,8 @@ said once when swala starts, in a warning with Show Output. A server's stderr no
 - **Signature help**: typing a character the server names (often `(` and `,`), or Ctrl+Shift+Space, shows the call's
   signature above the caret, the parameter you are on in bold. Typing goes on into the text; it follows the caret and
   hides when the server has nothing to say or on Escape.
-- **Symbols**: Ctrl+Shift+O lists the file's symbols in the palette, nested ones indented; Ctrl+T searches the
-  workspace's, asking the server again as you type. View › Outline shows the file's symbols in the side bar.
+- **Symbols**: Ctrl+Shift+O lists the file's symbols in the palette (`@`), nested ones indented; Ctrl+T searches the
+  workspace's (`#`), asking the server again as you type. View › Outline shows the file's symbols in the side bar.
 - **Inlay hints** (types, parameter names) the server offers for the lines shown are drawn muted after their line's
   end, not between characters yet; the `inlay_hints` setting (`false`) turns them off.
 - **Format Document** (Ctrl+Shift+I) runs the language's formatter: a plugin's (see [plugins](/guide/plugins)), else the
@@ -217,7 +231,9 @@ said once when swala starts, in a warning with Show Output. A server's stderr no
   deleted in the folder outside swala are told to the servers when the window gets the focus back.
  The bottom panel has a divider above it: drag it, or Tab to it and move it with the arrow keys (Home and End to the
 limits); its height and the explorer's width come back with the folder. `toggle_maximized_panel` (the strip's Maximize
-Panel Size) gives it the text's room, and back.
+Panel Size) gives it the text's room, and back. View › Panel Position… (`move_panel`) puts the panel left or right of
+the editor instead, its whole height, the divider beside it moved with Left and Right (its width kept apart from its
+height); the choice is written as `panel.position`.
 Zig files get `zls` when it is on your `PATH`; others are set in `config.json` (`language_servers`, below). A server
 runs with your rights and may run the project's own code: `zls` builds the project's `build.zig` to find its
 packages. In a folder you don't trust, set `"zig": null` first. A server that stops is started again after a few
@@ -423,6 +439,20 @@ the folder or a folder inside it, without taking the keys; at most 8 at once. Th
 plain text (at most 1 MiB, or less if it asks) and its exit code; it can stop the program or let the terminal go, and
 all of them are let go when the session ends or the folder changes. Its card shows the terminal's last lines and Show
 Terminal. Closing the tab yourself ends the program.
+
+## Images
+
+An image file opens as its picture, not its bytes: PNG, JPEG, GIF and WebP (animations play; only the first frame
+under reduced motion), BMP, ICO, JPEG 2000 and SVG, told by what the file holds, not only its name (a PNG named
+`.txt` shows as an image; a text file named `.png` as text). It starts fitted to the tab, never enlarged past its own
+pixels. The wheel zooms about the pointer; with the image's keys, + and - zoom, 0 fits it again, 1 shows it at 100%
+and the arrows pan; a drag pans too. Past 8× its pixels are drawn as squares with a grid between them. The status bar
+shows its size in pixels, the file's size, the zoom ("Fit 100%") and its format. An SVG's Open as Text button, above
+the picture, (`image_toggle_text`) shows its source, colored, and the command again goes back to the picture. A file
+that's damaged, or larger than 256 MiB or 64 million pixels, is said in a notice and shown as it would be without the
+viewer: an SVG's text, another's binary page (Open Anyway). An image file changed since it was saved (an empty `.svg`
+being typed into) shows as text. Images are decoded off the window's thread, and again when the file changes on disk. Screen readers hear "Image: logo.png, 512 by 512 pixels" and the zoom. Ctrl+Plus,
+Ctrl+Minus and Ctrl+0 still zoom the font, and there's no checkerboard under transparency yet.
 
 ## Notebooks
 
