@@ -173,6 +173,14 @@ Markdown cells), kept open while the pointer is on the name or the card, scrolle
 when long, always within the text, never over the panels below it; a server's plain text shown as written, not as Markdown; a key hides it, but
 Ctrl+C with the pointer on it copies; Ctrl+K Ctrl+I shows the same at the caret), and the problems of every open file in a panel (Ctrl+Shift+M focuses it, Ctrl+J shows or hides the bottom panel).
 
+**TypeScript's version.** For TypeScript and JavaScript files the status bar shows the TypeScript in use beside the
+server ("TS 5.9.3"; "TS 7" for TypeScript 7's own server), its description saying where it comes from: the project's
+(`node_modules/typescript`), swala's, or the settings'. Pressed, or TypeScript: Select TypeScript Version… in the palette
+(`select_typescript_version`), it lists swala's version (once swala has downloaded its typescript-language-server), the project's when the folder has one (TypeScript 6 and older
+through its tsserver, 7 and newer through its native `tsc --lsp` (npm's `@typescript/typescript-<system>` package, no Node.js)) and TypeScript 7, the one in force
+marked. The choice is the folder's, written into its `.swala/config.json`, and its servers start again with it, no
+restart of swala needed. An untrusted folder can't choose (its `language_servers` aren't read until it's trusted); the status bar's version is left out when the bar is too narrow for it.
+
 **The bottom panel** holds Problems (its tab counting them, "Problems (3)"), References while there are some,
 Output, Terminal, the Debug Console once a session has started and each plugin's panel:
 a tab each along its top, one showing at a time. The shown panel's own buttons sit at the strip's end (Output's
@@ -429,6 +437,20 @@ the folder or a folder inside it, without taking the keys; at most 8 at once. Th
 plain text (at most 1 MiB, or less if it asks) and its exit code; it can stop the program or let the terminal go, and
 all of them are let go when the session ends or the folder changes. Its card shows the terminal's last lines and Show
 Terminal. Closing the tab yourself ends the program.
+
+## Images
+
+An image file opens as its picture, not its bytes: PNG, JPEG, GIF and WebP (animations play; only the first frame
+under reduced motion), BMP, ICO, JPEG 2000 and SVG, told by what the file holds, not only its name (a PNG named
+`.txt` shows as an image; a text file named `.png` as text). It starts fitted to the tab, never enlarged past its own
+pixels. The wheel zooms about the pointer; with the image's keys, + and - zoom, 0 fits it again, 1 shows it at 100%
+and the arrows pan; a drag pans too. Past 8× its pixels are drawn as squares with a grid between them. The status bar
+shows its size in pixels, the file's size, the zoom ("Fit 100%") and its format. An SVG's Open as Text button, above
+the picture, (`image_toggle_text`) shows its source, colored, and the command again goes back to the picture. A file
+that's damaged, or larger than 256 MiB or 64 million pixels, is said in a notice and shown as it would be without the
+viewer: an SVG's text, another's binary page (Open Anyway). An image file changed since it was saved (an empty `.svg`
+being typed into) shows as text. Images are decoded off the window's thread, and again when the file changes on disk. Screen readers hear "Image: logo.png, 512 by 512 pixels" and the zoom. Ctrl+Plus,
+Ctrl+Minus and Ctrl+0 still zoom the font, and there's no checkerboard under transparency yet.
 
 ## Notebooks
 
