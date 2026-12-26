@@ -170,10 +170,10 @@ Ctrl+C with the pointer on it copies; Ctrl+K Ctrl+I shows the same at the caret)
 **TypeScript's version.** For TypeScript and JavaScript files the status bar shows the TypeScript in use beside the
 server ("TS 5.9.3"; "TS 7" for TypeScript 7's own server), its description saying where it comes from: the project's
 (`node_modules/typescript`), swala's, or the settings'. Pressed, or TypeScript: Select TypeScript Version… in the palette
-(`select_typescript_version`), it lists swala's version, the project's when the folder has one (TypeScript 6 and older
-through its tsserver, 7 and newer through its own `node_modules/.bin/tsc --lsp`) and TypeScript 7, the one in force
+(`select_typescript_version`), it lists swala's version (once swala has downloaded its typescript-language-server), the project's when the folder has one (TypeScript 6 and older
+through its tsserver, 7 and newer through its native `tsc --lsp` (npm's `@typescript/typescript-<system>` package, no Node.js)) and TypeScript 7, the one in force
 marked. The choice is the folder's, written into its `.swala/config.json`, and its servers start again with it, no
-restart of swala needed. An untrusted folder can't choose (its `language_servers` aren't read until it's trusted).
+restart of swala needed. An untrusted folder can't choose (its `language_servers` aren't read until it's trusted); the status bar's version is left out when the bar is too narrow for it.
 
 **The bottom panel** holds Problems (its tab counting them, "Problems (3)"), References while there are some,
 Output, Terminal, the Debug Console once a session has started and each plugin's panel:
