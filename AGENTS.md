@@ -1,6 +1,8 @@
 # AGENTS.md
 
-The docs site for swala (https://github.com/forinda/swala), served at https://swala.forinda.org/ by Netlify. Same
+The docs site for swala (https://github.com/forinda/swala), served at https://swala.forinda.org/ by GitHub Pages
+(`.github/workflows/pages.yml`: built and deployed on every push to main, by hand, and on swala's `swala-release`
+repository dispatch). Same
 toolchain and rules as zui's site (https://github.com/forinda/z-ui-website).
 
 - Pages are markdown under `src/pages/`; the guide's groups are in `src/groups.ts`; frontmatter is checked at build
