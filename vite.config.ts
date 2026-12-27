@@ -59,7 +59,8 @@ export default defineConfig({
       fragments: true,
       // The site's address (under the base): canonical URLs and social cards on every page, and at build sitemap.xml
       // (dated from git) and robots.txt pointing at it. `image` is every page's preview where a link is shared
-      // (og:image, and X's large card): swala on its own repository, public/og.png, 1200×630.
+      // (og:image, and X's large card): swala on its own repository, public/og.png, 2400×1260 (twice
+      // the card size, sharp on dense screens).
       site: { url: origin, name: 'swala', image: '/og.png' },
       // Links off the site (zui's site, GitHub, specs) aren't checked.
       links: { outside: 'off' },
