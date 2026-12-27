@@ -1,7 +1,8 @@
 # swala-website
 
 The docs site for [swala](https://github.com/forinda/swala), a fast code editor written from scratch in Zig on
-[zui](https://zui.forinda.org/). Served at **https://swala.forinda.org/** by Netlify (`netlify.toml`).
+[zui](https://zui.forinda.org/). Served at **https://swala.forinda.org/** by GitHub Pages
+(`.github/workflows/pages.yml`: every push to main, and each swala release).
 
 [![CI](https://github.com/forinda/swala-website/actions/workflows/ci.yml/badge.svg)](https://github.com/forinda/swala-website/actions/workflows/ci.yml)
 

@@ -19,7 +19,8 @@ if (!process.env.RELEASES_OFFLINE && !process.env.RELEASES_FILE && JSON.stringif
 const latest = releases[0]!.version
 const isInstall = (name: string) => name.replaceAll('\\', '/').endsWith('guide/install.md')
 
-// Netlify serves the site at the root of swala.forinda.org (netlify.toml); BASE builds it under a path instead.
+// GitHub Pages serves the site at the root of swala.forinda.org (its custom domain); BASE builds it under a path
+// instead (forinda.github.io/swala-website/ without the domain).
 const base = process.env.BASE ?? '/'
 // Where the site is served; the base adds the path.
 const origin = 'https://swala.forinda.org'
@@ -67,6 +68,8 @@ export default defineConfig({
           // swala's mark, from the swala repo's assets/logo.svg.
           ['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }],
           ['meta', { name: 'theme-color', content: '#fda51d' }],
+          // GitHub Pages sends no Referrer-Policy header (Netlify's _headers did).
+          ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
           // Google tag (gtag.js): Google Analytics, this site's own stream (swala.forinda.org).
           ['script', { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-9P6DBQCX0Y' }],
           [
