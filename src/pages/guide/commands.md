@@ -114,6 +114,11 @@ with its description and a JSON Schema of its arguments.
 | `new_file` | An untitled file in a new tab; saving it asks where |
 | `open_folder` | Ask the desktop's folder dialog for a folder and make it the project: project search, quick open, the explorer and the language servers follow it; the old folder's tabs close first (Save Changes? for unsaved ones) |
 | `toggle_explorer` | Show or hide the explorer: the project's folders and files as a tree (ignore rules apply); a file chosen opens in a tab |
+| `toggle_activity_bar`, `toggle_status_bar`, `toggle_menu_bar`, `toggle_tabs` | Show or hide the activity bar, the status bar, the menu bar (hidden, the palette has its items) or the tab strip (hidden, the title names the file shown); each written to your config.json (`activity_bar`, `status_bar`, `menu_bar`, `tabs`); View lists them checked |
+| `toggle_title_buttons`, `toggle_customize_button` | Show or hide the title row's layout buttons (side bar, panel, secondary side bar) or its Customize Layout button (`layout.title_buttons`, `layout.customize_button`) |
+| `toggle_editor_title_actions` | Show or hide the buttons at the tab strip's end: Previous Change, Next Change, Open Changes (off without changes against HEAD), Split Editor, and a Markdown file's preview buttons (`editor.title_actions`) |
+| `toggle_explorer_tools`, `toggle_scm_counts` | Show or hide the explorer's header tools (`explorer.header_tools`) or Source Control's lines added and removed (`scm.counts`) |
+| `customize_layout` | A menu of the window's pieces, each checked while it shows, and the panel's position; a choice toggles it (View › Customize Layout…, the title row's button) |
 | `toggle_secondary_side_bar` | Show or hide the secondary side bar, right of the editor (View › Secondary Side Bar); hidden, the text gets the keys; whether it shows and its width come back with the folder |
 | `new_file_in_explorer`, `new_folder_in_explorer` | Ask for a name in the explorer, under the selected folder; slashes make folders; Enter makes it (a file opens) |
 | `refresh_explorer` | Read the explorer's tree again from the disk |
