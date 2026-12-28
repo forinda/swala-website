@@ -201,6 +201,7 @@ isn't JSON is left out whole, and the layers below it still apply.
   "panel.position": "bottom",          // the panel's place: bottom, left or right of the editor (move_panel writes it)
   "git.autofetch": false,              // true: fetch every remote every 3 minutes while a trusted repository folder is open
   "explorer.git_status": true,         // explorer rows colored and lettered by their Git status, folders holding changes colored
+  "release_notes.show_on_update": true, // What's New opens once after an update (Help › What's New any time)
   "activity_bar": true,                // the window's pieces, each shown unless false (Customize Layout… writes them):
   "status_bar": true,
   "menu_bar": true,                    // hidden, the Command Palette has its items
@@ -231,7 +232,7 @@ isn't JSON is left out whole, and the layers below it still apply.
 | `terminal.font` | `null` | The integrated terminal's fonts, as `font`; `null` draws it in the editor's font, following it when that changes. A family that isn't installed: the editor's, warned of in the log |
 | `terminal.font_size` | `null` | The terminal's text size, 6 to 72; `null`, the editor's. Ctrl+= and Ctrl+- with the terminal's keys zoom it on its own |
 | `terminal.line_height` | `null` | The terminal's line height, as `line_height`; `null`, the editor's |
-| `terminal.profiles` | `{}` | Programs a terminal can run, by name: `path` (absolute, or a name found on `PATH`), `args`, `env` (a `null` value unsets), `cwd`. A higher layer's profile of the same name replaces one below; `null` takes it out. None set: the shells in `/etc/shells` that are installed. A folder's own apply once it's trusted |
+| `terminal.profiles` | `{}` | Programs a terminal can run, by name (at most 128 bytes; a longer one is left out, warned): `path` (absolute, or a name found on `PATH`), `args`, `env` (a `null` value unsets), `cwd`. A higher layer's profile of the same name replaces one below; `null` takes it out. None set: the shells in `/etc/shells` that are installed. A folder's own apply once it's trusted |
 | `terminal.default_profile` | `null` | The profile Ctrl+\` and Ctrl+Shift+\` open; `null`, `$SHELL` (else `/bin/sh`). A folder's own applies once it's trusted |
 | `window_zoom` | `100` | The whole window's zoom in percent, 50 to 300; Ctrl+Shift+= and Ctrl+Shift+- zoom it for the run |
 | `icon_set` | `""` | File icons: `""` for swala's own, or a plugin's icon set, `"<plugin>:<set>"` or the set's name alone while one plugin has it ([Plugins](/guide/plugins)); where the set has no icon for a file, swala's is drawn |
