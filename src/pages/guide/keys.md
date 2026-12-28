@@ -71,6 +71,7 @@ The defaults; `keymap.json` changes them ([below](#keymapjson)).
 | `Ctrl+Shift+Grave` | Open another terminal (`new_terminal`) |
 | `Ctrl+Shift+5` | Split the shown terminal: another beside it in its tab (`split_terminal`); Alt+Left and Alt+Right then move between its terminals |
 | `Ctrl+Comma` | The Settings tab (`open_settings`) |
+| `Ctrl+K Ctrl+S` | The settings at Keyboard Shortcuts (`open_keyboard_shortcuts`) |
 | `Ctrl+Tab` | The file used before the one shown; held, each Tab one further back (`switch_tab`) |
 | `Ctrl+Shift+Tab` | The same from the other end: the file used longest ago (`switch_tab_back`) |
 | `Ctrl+PageDown`, `Ctrl+PageUp` | The next or previous tab in the strip (`next_tab`, `previous_tab`) |
@@ -210,5 +211,31 @@ its arguments, one of `save`, `copy`, `cut`, `paste`, `open_find`, `open_replace
 
 Bad keys, unknown commands and wrong arguments are reported in the log and left out; so is a binding that can never
 run (`ctrl+k` alone with `ctrl+k ctrl+c` bound).
+
+### Keyboard Shortcuts
+
+The settings' Keyboard Shortcuts page (`Ctrl+K Ctrl+S`, `open_keyboard_shortcuts`) lists every action a key can
+run, with its keys and where they come from ("built in", "from your keymap.json", "set for this machine"), and edits
+your `keymap.json` for you, its comments and other bindings kept:
+
+- **Search** by name or keys (`ctrl+s`), or press **Record Keys** and the keys themselves: they're put in quotes
+  (`"Ctrl+S"`), which finds those keys exactly and chords starting with them. `@conflicts` shows only bindings that
+  may not do what they say, `@source:user` (or `machine`, `shipped`, `builtin`) those from one place.
+- **Add Keys…** or **Change Keys…** (Enter or a double click on a row) records up to four strokes: Enter keeps
+  them, Escape cancels. A key already bound, keys sharing a start with another binding (the shorter would wait for
+  the longer), or one the desktop usually takes (GNOME's and KDE's own) is said while you record. The old keys go:
+  taken out of your file when only you bound them, else set to `null`.
+- **Remove** (or Delete on a row) takes the keys away the same way. Keys something below you binds (the preset, a
+  machine's file) are set to `null`: the row stays, "removed in your keymap.json", and **Reset** brings them back.
+  Keys only you bound are taken out of your file; add them again to get them back. Reset takes your binding out, so
+  what's below it (the preset's, a machine's) applies again.
+- Actions that need arguments (`select`, `set_option` …) are listed too; their keys are set in keymap.json.
+- Nothing can be changed there on the Folder tab, without a folder for your settings, or while your keymap.json
+  can't be read: the page says which.
+- A row marked "Waits for a longer chord" never runs alone (`ctrl+k` with `ctrl+k ctrl+c` bound); "Replaces …" names
+  the preset's action it took the keys from.
+
+Enter, Escape and Tab can't be recorded there (they keep, cancel and move the focus): bind them in `keymap.json`.
+Bindings with arguments (`{ "insert": … }`, `set_option`) are removed or reset there and changed in the file.
 
 There's no EditorConfig support yet.
