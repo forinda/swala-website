@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.10.1",
+    "date": "2026-12-28",
+    "appimage": true,
+    "deb": true
+  },
+  {
+    "version": "0.10.0",
+    "date": "2026-12-28",
+    "appimage": true,
+    "deb": true
+  },
+  {
     "version": "0.9.0",
     "date": "2026-12-25",
     "appimage": true,
