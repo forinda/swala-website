@@ -96,6 +96,8 @@ with its description and a JSON Schema of its arguments.
 | `open_settings` | The Settings tab, or its window when it was moved into one |
 | `open_keyboard_shortcuts`, `list_keybindings` | The settings at Keyboard Shortcuts ([Keyboard Shortcuts](/guide/keys#keyboard-shortcuts)); every binding and every action a key can run as JSON: title, action, keys, source (`built_in`, `shipped`, `machine`, `user`), `removed` (unbound by a keymap.json), conflicts |
 | `reload_plugins` | Scans the plugins folders again and uses what's there, though nothing changed (a plugin's files edited by hand), and fetches the plugins index again |
+| `reload_from_disk` | Reads the file shown again from disk as one undo step: unsaved edits dropped, Ctrl+Z brings them back |
+| `compare_with_disk` | Shows the file's text beside what's on disk now |
 | `select_theme` | The color themes in the palette, the current one highlighted: each previewed as it's highlighted, Enter writes it to the user's config.json, Escape puts the one before back |
 | `select_font` | The installed monospaced families in the palette ("Preferences: Editor Font"), the one in use highlighted, `monospace` first: Enter writes `font` to the user's config.json, its fallback kept |
 | `select_ui_font` | The installed font families in the palette ("Preferences: Interface Font"), the one in use highlighted, Inter (default) first: Enter writes `ui_font` to the user's config.json |
