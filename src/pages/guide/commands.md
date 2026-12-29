@@ -79,6 +79,7 @@ with its description and a JSON Schema of its arguments.
 | `notebook_set_source` | Cell `index`'s source made `text`, as the asker's edit: their undo, not yours |
 | `notebook_run_cell`, `notebook_run_cell_and_select_below` | The selected code cell run by the notebook's kernel when there is one (none yet: said); the second then selects the next cell, past the last a new code cell |
 | `split_editor` | The shown file in a new editor group right of the active one, which gets the keys; closing a group's last tab closes it; at most 4 groups |
+| `split_editor_down`, `split_editor_up`, `split_editor_left` | The shown file in a new editor group below or above the active one (in its column), or left of its column, which gets the keys; at most 4 groups |
 | `focus_group_1` … `focus_group_4` | The keys to that editor group, if there is one |
 | `stage_change`, `unstage_change` | The change at the caret (in Review Changes, the selected row's) put in git's index as the saved file has it, or taken back out to HEAD's lines |
 | `stage_file`, `unstage_file` | The whole file (in Review Changes, the selected row's) staged as saved, or its index entry put back to HEAD's |
@@ -115,7 +116,7 @@ with its description and a JSON Schema of its arguments.
 | `keep_open` | Make the preview tab a tab for good |
 | `toggle_pin_tab` | Pin the shown tab, or unpin it: first in the row, no close button, left by the closes, kept in the session |
 | `reveal_in_explorer` | Show the explorer with the shown file's row selected |
-| `move_to_group` | Move the shown tab into editor group `group` (1 to 4), or 0 a new group to the right |
+| `move_to_group` | Move the shown tab into editor group `group` (1 to 4), or 0 a new group beside the active one: `side` `left`, `right` (the default), `up` or `down` |
 | `copy_breadcrumbs_path` | Copy the shown file's path and the symbols around the caret, from its language server |
 | `switch_tab`, `switch_tab_back` | The file used before the one shown, or the one used longest ago |
 | `reopen_closed_tab` | Open again the file whose tab was closed last |
@@ -129,7 +130,9 @@ with its description and a JSON Schema of its arguments.
 | `toggle_editor_title_actions` | Show or hide the buttons at the tab strip's end: Previous Change, Next Change, Open Changes (off without changes against HEAD), Split Editor, and a Markdown file's preview buttons (`editor.title_actions`) |
 | `toggle_explorer_tools`, `toggle_scm_counts` | Show or hide the explorer's header tools (`explorer.header_tools`) or Source Control's lines added and removed (`scm.counts`) |
 | `customize_layout` | A menu of the window's pieces, each checked while it shows, and the panel's position; a choice toggles it (View › Customize Layout…, the title row's button) |
-| `toggle_secondary_side_bar` | Show or hide the secondary side bar, right of the editor (View › Secondary Side Bar); hidden, the text gets the keys; whether it shows and its width come back with the folder |
+| `toggle_secondary_side_bar` | Show or hide the secondary side bar, right of the editor (View › Secondary Side Bar), with the view it hid; hidden, the text gets the keys; whether it shows and its width come back with the folder |
+| `toggle_primary_side_bar` | Hide the side bar left of the editor, or show the view it hid again (the Explorer at first); the title row's first button |
+| `move_view` | A view to a place: `view` `explorer`, `search`, `source_control`, `outline`, `run_and_debug`, `composer`, `plugins` or `terminal`; `place` `primary`, `secondary` or `panel` (the terminal and composer only), written as `layout.views` in your config.json; with neither, the palette asks for both (View › Move View…; an agent or remote client names them) |
 | `new_file_in_explorer`, `new_folder_in_explorer` | Ask for a name in the explorer, under the selected folder; slashes make folders; Enter makes it (a file opens) |
 | `refresh_explorer` | Read the explorer's tree again from the disk |
 | `collapse_explorer` | Close every folder of the explorer |
