@@ -3,6 +3,21 @@ title: "Installing"
 description: "How to install swala on Linux: the AppImage, the Debian package or the archive, checksums first."
 group: "Start"
 order: 1
+jsonLd:
+  "@context": "https://schema.org"
+  "@type": "SoftwareApplication"
+  name: "swala"
+  applicationCategory: "DeveloperApplication"
+  operatingSystem: "Linux"
+  processorRequirements: "x86_64 or aarch64"
+  requirements: "glibc 2.31 or later"
+  downloadUrl: "https://github.com/forinda/swala/releases/latest"
+  installUrl: "https://swala.forinda.org/guide/install"
+  license: "https://opensource.org/licenses/MIT"
+  offers:
+    "@type": "Offer"
+    price: "0"
+    priceCurrency: "USD"
 ---
 
 @import installPicker from '/src/parts/install-picker.tscl'

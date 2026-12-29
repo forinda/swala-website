@@ -1,6 +1,7 @@
-{{-- Plain pages: the docs theme with this site's navigation (src/nav.ts). --}}
+{{-- Plain pages: the docs theme with this site's navigation (src/nav.ts), and the trail to the page above it. --}}
 @import docsTheme from '@clarusjs/theme-docs/layout.tscl'
 @import { theme } from '~/nav.ts'
+@import { trail, trailJsonLd } from '~/breadcrumbs.ts'
 @import type { Heading } from '@clarusjs/theme-docs/nav.ts'
 @import '~/styles/docs.css'
 @input title: string
@@ -9,7 +10,13 @@
 @input url: string = ''
 @input description: string = 'A fast code editor in Zig, built from scratch on zui.'
 @input headings: Heading[] = []
+@input frontmatter: { group?: string } = {}
 
+<cl-head>
+  <script type="application/ld+json">
+    {{ trailJsonLd(path, title, frontmatter.group) }}
+  </script>
+</cl-head>
 <docsTheme
   [config]="theme"
   [title]="title"
@@ -18,5 +25,19 @@
   [url]="url"
   [description]="description"
   [headings]="headings"
-  ><slot
+  >@slot('content-top') {
+    <nav class="trail" aria-label="Breadcrumb">
+      <ol>
+        @for (step of trail(path, title, frontmatter.group); track $index) {
+          @if (step.href) {
+            <li><a [href]="step.href">{{ step.name }}</a></li>
+          } @else if ($index === trail(path, title, frontmatter.group).length - 1) {
+            <li><span aria-current="page">{{ step.name }}</span></li>
+          } @else {
+            <li><span>{{ step.name }}</span></li>
+          }
+        }
+      </ol>
+    </nav>
+  }<slot
 /></docsTheme>

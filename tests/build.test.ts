@@ -147,3 +147,51 @@ test('the install page is built for the newest release, the picker listing them 
   const copy = readFileSync(join(CLIENT, 'guide/install.md'), 'utf8')
   assert.match(copy, new RegExp(`^v=${latest.replaceAll('.', '\\.')}  # the release you want`, 'm'))
 })
+
+/** A built page's HTML: its route's index.html, the home page's at the root. */
+const htmlOf = (route: string) => readFileSync(join(CLIENT, route, 'index.html'), 'utf8')
+/** The JSON-LD blocks in a page's head, parsed (a block that isn't JSON throws). */
+const jsonLdOf = (html: string) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+    (m) => JSON.parse(m[1]!) as Record<string, any>,
+  )
+
+test("every page's JSON-LD parses; each docs page has its breadcrumb trail, in its head and above it", () => {
+  for (const file of mdUnder(PAGES)) {
+    const route = routeOf(file)
+    const html = htmlOf(route)
+    const data = jsonLdOf(html)
+    for (const d of data) assert.equal(d['@context'], 'https://schema.org', route)
+    if (route === '') continue
+    const { title } = frontmatter(readFileSync(file, 'utf8')) as { title: string }
+    const trail = data.find((d) => d['@type'] === 'BreadcrumbList')
+    assert.ok(trail, `${route}: no BreadcrumbList`)
+    const items = trail.itemListElement as { position: number; name: string; item: string }[]
+    assert.deepEqual(items[0], { '@type': 'ListItem', position: 1, name: 'swala', item: SITE }, route)
+    assert.deepEqual(
+      items.at(-1),
+      { '@type': 'ListItem', position: items.length, name: title, item: SITE + route },
+      route,
+    )
+    assert.equal(new Set(items.map((i) => i.item)).size, items.length, `${route}: a URL twice`)
+    assert.match(html, /<nav class="trail" aria-label="Breadcrumb">/, route)
+    assert.match(
+      html,
+      new RegExp(`<span aria-current="page">${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</span>`),
+      route,
+    )
+  }
+})
+
+test('the home and install pages say swala is a free Linux developer application and where to get it', () => {
+  for (const route of ['', 'guide/install']) {
+    const app = jsonLdOf(htmlOf(route)).find((d) => d['@type'] === 'SoftwareApplication')
+    assert.ok(app, `${route}: no SoftwareApplication`)
+    assert.equal(app.applicationCategory, 'DeveloperApplication')
+    assert.equal(app.operatingSystem, 'Linux')
+    assert.equal(app.downloadUrl, 'https://github.com/forinda/swala/releases/latest')
+    assert.equal(app.offers.price, '0')
+  }
+  assert.match(htmlOf(''), /<title>A fast code editor written in Zig · swala<\/title>/)
+  assert.match(readFileSync(join(CLIENT, 'llms.txt'), 'utf8'), /for Linux.*github\.com\/forinda\/swala\/releases/)
+})

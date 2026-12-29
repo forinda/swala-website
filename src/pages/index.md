@@ -1,7 +1,30 @@
 ---
-title: "swala"
-description: "A fast code editor in Zig, built from scratch on zui: files of any size open at once, every action a command, built for agents and collaboration."
+title: "A fast code editor written in Zig"
+description: "swala is a fast, free code editor for Linux, written from scratch in Zig: files of any size open at once, every action a command, built for agents and collaboration. Install it as an AppImage, a .deb or an archive."
 layout: /src/layouts/home.tscl
+jsonLd:
+  - "@context": "https://schema.org"
+    "@type": "WebSite"
+    name: "swala"
+    url: "https://swala.forinda.org/"
+  - "@context": "https://schema.org"
+    "@type": "SoftwareApplication"
+    name: "swala"
+    description: "A fast code editor written from scratch in Zig on zui, built for agents and collaboration."
+    applicationCategory: "DeveloperApplication"
+    applicationSubCategory: "Code editor"
+    operatingSystem: "Linux"
+    url: "https://swala.forinda.org/"
+    downloadUrl: "https://github.com/forinda/swala/releases/latest"
+    installUrl: "https://swala.forinda.org/guide/install"
+    image: "https://swala.forinda.org/og.png"
+    license: "https://opensource.org/licenses/MIT"
+    isAccessibleForFree: true
+    codeRepository: "https://github.com/forinda/swala"
+    offers:
+      "@type": "Offer"
+      price: "0"
+      priceCurrency: "USD"
 ---
 
 ## What it is
