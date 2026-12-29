@@ -115,7 +115,7 @@ with its description and a JSON Schema of its arguments.
 | `keep_open` | Make the preview tab a tab for good |
 | `toggle_pin_tab` | Pin the shown tab, or unpin it: first in the row, no close button, left by the closes, kept in the session |
 | `reveal_in_explorer` | Show the explorer with the shown file's row selected |
-| `move_to_group` | Move the shown tab into editor group `group` (1 to 4), or 0 a new group to the right |
+| `move_to_group` | Move the shown tab into editor group `group` (1 to 4), or 0 a new group beside the active one: `side` `left`, `right` (the default), `up` or `down` |
 | `copy_breadcrumbs_path` | Copy the shown file's path and the symbols around the caret, from its language server |
 | `switch_tab`, `switch_tab_back` | The file used before the one shown, or the one used longest ago |
 | `reopen_closed_tab` | Open again the file whose tab was closed last |
