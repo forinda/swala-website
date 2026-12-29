@@ -373,3 +373,25 @@ aside.callout .callout-title {
   background: var(--surface);
   color: var(--fg);
 }
+
+/* The trail to the page (src/layouts/docs.tscl): swala › Guide › Start › Installing, in --muted (6.0:1 or more). */
+.trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.trail li + li::before {
+  content: '›';
+  margin-inline-end: 0.25rem;
+}
+.trail a {
+  color: inherit;
+}
+.trail a:hover {
+  color: var(--fg);
+}

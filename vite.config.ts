@@ -50,7 +50,7 @@ export default defineConfig({
       llms: {
         title: 'swala',
         summary:
-          'swala: a fast code editor written from scratch in Zig on zui (its own window system code, renderer, font engine and regex engine), built for agents and collaboration.',
+          'swala: a fast, free (MIT) code editor for Linux (x86_64 and aarch64, glibc 2.31+), written from scratch in Zig on zui (its own window system code, renderer, font engine and regex engine), built for agents and collaboration. Install it from https://github.com/forinda/swala/releases (an AppImage, a .deb or a tar.gz archive; see Installing below). Language support comes from plugins (swala --plugin install <id>).',
         site,
       },
     }),
