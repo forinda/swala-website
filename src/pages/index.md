@@ -13,7 +13,7 @@ jsonLd:
     description: "A fast code editor written from scratch in Zig on zui, built for agents and collaboration."
     applicationCategory: "DeveloperApplication"
     applicationSubCategory: "Code editor"
-    operatingSystem: "Linux"
+    operatingSystem: "Linux, Windows 10, Windows 11"
     url: "https://swala.forinda.org/"
     downloadUrl: "https://github.com/forinda/swala/releases/latest"
     installUrl: "https://swala.forinda.org/guide/install"
