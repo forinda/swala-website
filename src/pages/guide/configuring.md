@@ -49,6 +49,11 @@ opens. Trusted folders are kept in `~/.local/state/swala/trusted.txt` (`$XDG_STA
 a folder trusted trusts those inside it. The `trust_folder` and `restrict_folder` commands (the palette) change it.
 The rest of a folder's settings (tab width, languages, file types, theme, font) apply either way.
 
+::: warning Trust runs code
+Trusting a folder lets its `.swala/config.json` start programs on your machine: language servers, terminal profiles,
+runners and what plugins' settings name. Trust a folder you'd run the code of yourself.
+:::
+
 With a folder open the settings have two tabs, User and Folder. User shows and changes your own settings, a row the
 folder sets too noting "this folder sets its own". Folder shows what's in force in that folder: "Set by this folder"
 for its own settings, "Inherited: set by you" (or built in, shipped) for the rest. Its changes and Reset go to the
@@ -68,8 +73,7 @@ Snippets are VS Code's snippet files, read from a `snippets/` folder in each set
 plugins. `<language>.json` holds one language's snippets (`zig.json`, by swala's language names); `global.json` and any
 `*.code-snippets` file hold snippets for every language, or for those an entry's `scope` names (`"scope": "python,zig"`).
 
-```jsonc
-// ~/.config/swala/snippets/zig.json
+```jsonc [~/.config/swala/snippets/zig.json]
 {
   "Test": {
     "prefix": "test",                       // a string or a list; typed, it's a suggestion
@@ -102,7 +106,7 @@ clipboard, then uses its default; it isn't put in when the text or the caret mov
 A folder's debug configurations are in `.swala/launch.json`, as VS Code's `launch.json` (Open launch.json in the
 palette makes one):
 
-```jsonc
+```jsonc [.swala/launch.json]
 {
   "version": "0.2.0",
   "configurations": [
@@ -130,7 +134,7 @@ With the json plugin's server installed ([Plugins › Language plugins](/guide/p
 `.json` or `.jsonc` file is checked against its schema, and its completion and hover come from it. The schema is the
 file's own `$schema`, else the `json.schemas` entries whose globs match the file:
 
-```jsonc
+```jsonc [~/.config/swala/config.json]
 "json.schemas": {
   "*.app.json": "https://example.com/app.schema.json",   // a glob without / matches the name anywhere
   "config/settings.json": "file:///home/me/code/app/schemas/settings.json"
@@ -173,7 +177,7 @@ Settings come in layers, each setting taken from the most specific one that sets
 one, and `null` turns one off. Removing your file, or a setting from it, brings back the one below. A file that
 isn't JSON is left out whole, and the layers below it still apply.
 
-```jsonc
+```jsonc [~/.config/swala/config.json]
 {
   "font": "JetBrains Mono, monospace", // fonts in order, then the bundled JetBrains Mono, then system fallbacks
   "theme": "dark",                     // dark, light, or a theme file's name
@@ -230,35 +234,35 @@ isn't JSON is left out whole, and the layers below it still apply.
 | Setting | Default | What |
 |---|---|---|
 | `font` | `"monospace"` | The text's font families in order, comma-separated (`SWALA_FONT` wins over it); the interface doesn't use them. After them come the bundled JetBrains Mono, then for characters none of them has (Chinese, Arabic, symbols, emoji) the system's DejaVu Sans Mono, Noto Sans Mono, Noto Sans CJK SC, Noto Sans Arabic, Hebrew and Devanagari, Noto Sans Symbols and Symbols 2, DejaVu Sans and the color emoji font, those installed, once swala has read its font list (a font setting naming a family, or the font picker). The terminal's fonts end the same way |
-| `ui_font` | `null` | The interface's fonts (menus, panels, dialogs, settings), as `font`; `null` draws it in the bundled Inter on every system. Characters Inter lacks come from the system's sans fonts when swala has read its font list (a `font` naming a family, or the font picker), else the bundled JetBrains Mono: never the editor's `font` unless `ui_font` names it. The settings window has it under Appearance; `select_ui_font` (Preferences: Interface Font) and `select_font` pick either from the palette |
-| `ui_font_size` | `null` | The interface's text size, 6 to 72 (headings and small text in proportion); `null`, 14 |
+| `ui_font` | `null` | The interface's fonts (menus, panels, dialogs, settings), as `font`; `null` draws it in the bundled Inter on every system. Characters Inter lacks come from the system's sans fonts when swala has read its font list (a `font` naming a family, or the font picker), else the bundled JetBrains Mono: never the editor's `font` unless `ui_font` names it. The settings window has it under Appearance; `select_ui_font` (Preferences: Interface Font) and `select_font` pick either from the palette {since=0.6.0} |
+| `ui_font_size` | `null` | The interface's text size, 6 to 72 (headings and small text in proportion); `null`, 14 {since=0.6.0} |
 | `theme` | `"default"` | a theme, drawn light or dark as your desktop's color scheme says: `default` (swala's pair: `vscode`, VS Code's Dark Modern and Light Modern colors, raised where they don't read at 4.5:1; swala isn't VS Code), `zui` (the toolkit's own pair, the default before 0.3.0), `dark` or `light` (always that one of `zui`), or a theme's `<name>` (one may inherit `vscode-dark` or `vscode-light`); `{ "light": "<name>", "dark": "<name>" }` picks one for each |
-| `font_size` | `14` | The text's size in logical pixels, 6 to 72; Ctrl+= and Ctrl+- zoom it for the run |
-| `line_height` | `1` | Each line's height, a multiple of the font's, 1 to 3 (VS Code's `editor.lineHeight` as a multiple): the extra room split above and below the text, so carets, selections, underlines, line numbers and clicks stay with their line. A language's own in `languages`. The settings window has it under Font |
-| `terminal.font` | `null` | The integrated terminal's fonts, as `font`; `null` draws it in the editor's font, following it when that changes. A family that isn't installed: the editor's, warned of in the log |
-| `terminal.font_size` | `null` | The terminal's text size, 6 to 72; `null`, the editor's. Ctrl+= and Ctrl+- with the terminal's keys zoom it on its own |
-| `terminal.line_height` | `null` | The terminal's line height, as `line_height`; `null`, the editor's |
-| `terminal.profiles` | `{}` | Programs a terminal can run, by name (at most 128 bytes; a longer one is left out, warned): `path` (absolute, or a name found on `PATH`), `args`, `env` (a `null` value unsets), `cwd`. A higher layer's profile of the same name replaces one below; `null` takes it out. None set: the shells in `/etc/shells` that are installed. A folder's own apply once it's trusted |
-| `terminal.default_profile` | `null` | The profile Ctrl+\` and Ctrl+Shift+\` open; `null`, `$SHELL` (else `/bin/sh`). A folder's own applies once it's trusted |
-| `window_zoom` | `100` | The whole window's zoom in percent, 50 to 300; Ctrl+Shift+= and Ctrl+Shift+- zoom it for the run |
-| `icon_set` | `""` | File icons: `""` for swala's own, or a plugin's icon set, `"<plugin>:<set>"` or the set's name alone while one plugin has it ([Plugins](/guide/plugins)); where the set has no icon for a file, swala's is drawn |
-| `keymap_preset` | `"vscode"` | Which editor's keys swala starts from: `vscode`, `jetbrains` or `sublime` ([Keymap presets](/guide/keys#keymap-presets)); keymap.json goes over them, edited by hand or on the settings' [Keyboard Shortcuts](/guide/keys#keyboard-shortcuts) page |
+| `font_size` | `14` | The text's size in logical pixels, 6 to 72; Ctrl+= and Ctrl+- zoom it for the run {since=0.3.0} |
+| `line_height` | `1` | Each line's height, a multiple of the font's, 1 to 3 (VS Code's `editor.lineHeight` as a multiple): the extra room split above and below the text, so carets, selections, underlines, line numbers and clicks stay with their line. A language's own in `languages`. The settings window has it under Font {since=0.10.0} |
+| `terminal.font` | `null` | The integrated terminal's fonts, as `font`; `null` draws it in the editor's font, following it when that changes. A family that isn't installed: the editor's, warned of in the log {since=0.5.0} |
+| `terminal.font_size` | `null` | The terminal's text size, 6 to 72; `null`, the editor's. Ctrl+= and Ctrl+- with the terminal's keys zoom it on its own {since=0.5.0} |
+| `terminal.line_height` | `null` | The terminal's line height, as `line_height`; `null`, the editor's {since=0.10.0} |
+| `terminal.profiles` | `{}` | Programs a terminal can run, by name (at most 128 bytes; a longer one is left out, warned): `path` (absolute, or a name found on `PATH`), `args`, `env` (a `null` value unsets), `cwd`. A higher layer's profile of the same name replaces one below; `null` takes it out. None set: the shells in `/etc/shells` that are installed. A folder's own apply once it's trusted {since=0.5.0} |
+| `terminal.default_profile` | `null` | The profile Ctrl+\` and Ctrl+Shift+\` open; `null`, `$SHELL` (else `/bin/sh`). A folder's own applies once it's trusted {since=0.5.0} |
+| `window_zoom` | `100` | The whole window's zoom in percent, 50 to 300; Ctrl+Shift+= and Ctrl+Shift+- zoom it for the run {since=0.3.0} |
+| `icon_set` | `""` | File icons: `""` for swala's own, or a plugin's icon set, `"<plugin>:<set>"` or the set's name alone while one plugin has it ([Plugins](/guide/plugins)); where the set has no icon for a file, swala's is drawn {since=0.4.0} |
+| `keymap_preset` | `"vscode"` | Which editor's keys swala starts from: `vscode`, `jetbrains` or `sublime` ([Keymap presets](/guide/keys#keymap-presets)); keymap.json goes over them, edited by hand or on the settings' [Keyboard Shortcuts](/guide/keys#keyboard-shortcuts) page {since=0.3.0} |
 | `tab_width` | `4` | Columns between tab stops, 1 to 16 |
 | `line_numbers` | `true` | Line numbers in a gutter left of the text |
-| `hot_exit` | `true` | Quitting asks nothing: unsaved changes and untitled files are kept (in swala's state folder, `backups/`) and come back with the folder's tabs next time; a file changed on disk since is flagged and not overwritten. They're backed up two seconds after you stop typing too, so a crash keeps them; a backup goes when its file is saved or its tab closed. `false` asks to save them instead, and keeps no backups |
-| `save.auto` | `"off"` | Files saving by themselves: `"after_delay"` once you stop typing for `save.auto_delay_ms`; `"on_focus_change"` when you show another file and when swala's window loses the focus; `"on_window_change"` only when the window loses the focus. Untitled files never (they need a name), nor a file deleted on disk or a language server's edit to a file outside the folder (each waits for your own save); a file changed on disk since is said, as Ctrl+S says it, not overwritten; format on save runs as for Ctrl+S. Settings › Editor › Auto save |
-| `save.auto_delay_ms` | `1000` | How long after the last edit `"after_delay"` saves, 100 to 60000 milliseconds |
-| `vim_mode` | `false` | Vim's modal editing over the keymap preset ([Vim mode](/guide/keys#vim-mode)) |
-| `completion` | `true` | Suggestions at the caret as you type ([Completion](/guide/using#completion)) |
+| `hot_exit` | `true` | Quitting asks nothing: unsaved changes and untitled files are kept (in swala's state folder, `backups/`) and come back with the folder's tabs next time; a file changed on disk since is flagged and not overwritten. They're backed up two seconds after you stop typing too, so a crash keeps them; a backup goes when its file is saved or its tab closed. `false` asks to save them instead, and keeps no backups {since=0.3.0} |
+| `save.auto` | `"off"` | Files saving by themselves: `"after_delay"` once you stop typing for `save.auto_delay_ms`; `"on_focus_change"` when you show another file and when swala's window loses the focus; `"on_window_change"` only when the window loses the focus. Untitled files never (they need a name), nor a file deleted on disk or a language server's edit to a file outside the folder (each waits for your own save); a file changed on disk since is said, as Ctrl+S says it, not overwritten; format on save runs as for Ctrl+S. Settings › Editor › Auto save {since=0.11.0} |
+| `save.auto_delay_ms` | `1000` | How long after the last edit `"after_delay"` saves, 100 to 60000 milliseconds {since=0.11.0} |
+| `vim_mode` | `false` | Vim's modal editing over the keymap preset ([Vim mode](/guide/keys#vim-mode)) {since=0.3.0} |
+| `completion` | `true` | Suggestions at the caret as you type ([Completion](/guide/using#completion)) {since=0.3.0} |
 | `languages` | none | Per language (`json`, `zig`, `markdown`): its own `tab_width`, `line_height`, `format_on_save` (`false`), and `git_code_lens` (over the setting) |
-| `linters` | none | Plugins' linters per language: `false` runs none, a list of names (or `<plugin>:<name>`) only those |
-| `formatters` | none | The formatter per language when plugins give several: its name or `<plugin>:<name>` |
-| `runners` | Python, JavaScript, TypeScript, Zig, C, C++, Rust, Go, Java, Ruby, PHP, Bash | How Run File and Run Selection run a language's files, by language name: `{ "python": { "run": "python3 -u ${file}", "repl": "python3 -q" } }`, each a shell command with launch.json's variables (`${file}`, `${fileDirname}`, `${fileBasenameNoExtension}`…) filled in, each value passed through the environment (`SWALA_VAR_0`…) so the shell never reads it as code; a layer's `run` alone keeps the `repl` below; `false` turns a language off ([Run File](using.md#run-file)) |
-| `run.save_first` | `true` | Run File saves the file before it runs it |
+| `linters` | none | Plugins' linters per language: `false` runs none, a list of names (or `<plugin>:<name>`) only those {since=0.5.0} |
+| `formatters` | none | The formatter per language when plugins give several: its name or `<plugin>:<name>` {since=0.5.0} |
+| `runners` | Python, JavaScript, TypeScript, Zig, C, C++, Rust, Go, Java, Ruby, PHP, Bash | How Run File and Run Selection run a language's files, by language name: `{ "python": { "run": "python3 -u ${file}", "repl": "python3 -q" } }`, each a shell command with launch.json's variables (`${file}`, `${fileDirname}`, `${fileBasenameNoExtension}`…) filled in, each value passed through the environment (`SWALA_VAR_0`…) so the shell never reads it as code; a layer's `run` alone keeps the `repl` below; `false` turns a language off ([Run File](using.md#run-file)) {since=0.11.0} |
+| `run.save_first` | `true` | Run File saves the file before it runs it {since=0.11.0} |
 | `file_types` | none | A file name's extension (with its dot) or whole name → a language |
 | `language_servers` | none (plugins give them) | By [language id](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocumentItem): `command` (the program and its arguments), `file_types` and `settings` (sent to it as `initializationOptions`), `binary` (its program: `path`, `args`, `env`, `ignore_system_path`; [above](/guide/using#language-servers)); a layer's `settings` alone (or `binary` alone) is laid over the server set below it: `settings` merged key by key (`"typescript": { "settings": { "tsserver": { "path": "…" } } }`), a `binary` replacing the one below whole (repeat its `path`, `args` and `env`); settings alone over a server turned off leave it off; a change to a server's command or settings starts it again; `null` turns one off; a string picks a plugin's server (`"rust": "rust:rust-analyzer"`), or `server` in an object with `settings` or `binary` laid on it (`{ "server": "rust:rust-analyzer", "settings": {…} }`). A plugin's add-on servers (Emmet's) run beside the one set here ([Plugins](/guide/plugins)) |
 | `plugins` | `{ "disabled": [], "enabled": [], "sources": [...] }` | `disabled`: plugins turned off by id, still installed; `enabled`: plugins that are off by default turned on (Claude's composer); `disabled` wins; both lists are read from your settings, else the machine's, never a folder's; `sources`: the indexes plugins are installed from; `suggest`: false stops suggestions; `download_servers` (true): a plugin's language servers and Node.js downloaded by themselves in a trusted folder, false asks first in a bar (yours or the machine's only, not a folder's) ([Plugins](/guide/plugins)) |
-| `env` | none | Variables for the programs swala starts (language servers), over your login shell's: `{ "RUST_LOG": "info" }`; `null` unsets one. In a folder's own settings, only once you trust it |
+| `env` | none | Variables for the programs swala starts (language servers), over your login shell's: `{ "RUST_LOG": "info" }`; `null` unsets one. In a folder's own settings, only once you trust it {since=0.3.0} |
 
 `font_size`, `tab_width`, `line_numbers`, `hot_exit`, `save.auto`, `save.auto_delay_ms`, `vim_mode` and `completion` can also be set from a key or a script with `set_option`.
 

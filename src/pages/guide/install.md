@@ -49,7 +49,11 @@ chmod +x swala-v$v-x86_64.AppImage
 ./swala-v$v-x86_64.AppImage <file>
 ```
 
-Without FUSE (some containers, minimal systems), run it unpacked: `./swala-v$v-x86_64.AppImage --appimage-extract-and-run <file>`.
+::: tip No FUSE?
+Some containers and minimal systems have no FUSE: run it unpacked with
+`./swala-v$v-x86_64.AppImage --appimage-extract-and-run <file>`.
+:::
+
 It adds no launcher entry by itself, so desktops show its logo only once a tool such as Gear Lever or
 AppImageLauncher integrates it; the `.deb`, or the archive's prefix installed (below), adds the entry.
 
@@ -84,6 +88,12 @@ update-desktop-database ~/.local/share/applications
 gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor  # if the icon doesn't show; or log in again
 ```
 
+That puts swala in your desktop's app launcher with its logo (`share/applications/io.github.forinda.swala.desktop`,
+`share/icons/hicolor/scalable/apps/io.github.forinda.swala.svg`), and its windows show the logo in the task bar.
+Started from the launcher with no file, swala shows its Welcome tab {since=0.3.0} (v0.1.0 and v0.2.0 opened an untitled
+document). Opening several files from a file manager opens them all in tabs, the first shown, and says in the window
+which it couldn't open {since=0.2.0} (v0.1.0 opened the first).
+
 ## Windows
 
 Each release has `swala-v<version>-x86_64-windows.zip` for Windows 10 and 11 (x86_64). Check it against `SHA256SUMS`,
@@ -96,20 +106,19 @@ Get-FileHash swala-v0.11.0-x86_64-windows.zip  # compare with its line in SHA256
 Expand-Archive swala-v0.11.0-x86_64-windows.zip
 ```
 
+::: warning Not signed
 swala.exe isn't signed: SmartScreen warns about it the first time ("Windows protected your PC"); More info, then Run
-anyway. Your settings are in `%APPDATA%\swala` (`config.json`, keymaps, themes, plugins), its state (sessions, recent
+anyway.
+:::
+
+Your settings are in `%APPDATA%\swala` (`config.json`, keymaps, themes, plugins), its state (sessions, recent
 folders, unsaved text) and caches in `%LOCALAPPDATA%\swala`.
 
-Not on Windows yet: language servers, formatters' and linters' plugins, the terminal, the debugger, agents, grammar
-plugins, `--remote` and `--wait`, screen readers (zui has no UI Automation yet), an installer. Each says so when you
-reach for it.
+::: info Not on Windows yet
+Language servers, formatters' and linters' plugins, the terminal, the debugger, agents, grammar plugins, `--remote`
+and `--wait`, screen readers (zui has no UI Automation yet), an installer. Each says so when you reach for it.
+:::
 
 swala comes with JSON, Markdown and Zig colors and no language servers or composers: those are plugins from the
 [index](/guide/plugins#language-plugins), offered when you open a file that needs one (with no network, none is
 offered).
-
-That puts swala in your desktop's app launcher with its logo (`share/applications/io.github.forinda.swala.desktop`,
-`share/icons/hicolor/scalable/apps/io.github.forinda.swala.svg`), and its windows show the logo in the task bar.
-Started from the launcher with no file, swala opens an untitled document; Ctrl+S asks where to save it (the
-desktop's save dialog, through xdg-desktop-portal). Opening several files from a file manager opens the first: swala
-edits one file at a time for now, and says in the window which files it didn't open.

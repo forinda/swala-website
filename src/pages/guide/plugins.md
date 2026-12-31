@@ -13,7 +13,7 @@ A plugin is a folder holding a `plugin.json`, named for its id: `~/.local/share/
 plugins](#installing-plugins)), or add the folder yourself and start swala again. A plugin brings language servers, debuggers, grammars, file types, themes and icon
 sets for now (formatters and linters come later):
 
-```jsonc
+```jsonc [plugin.json]
 {
   "schema": 1,
   "id": "rust",                        // the folder's name: a-z, 0-9 and -
@@ -152,7 +152,7 @@ read, so none of it is held in memory) or 1 GiB for a `zip` (read whole); paths 
 A server that needs other packages beside it lists them in `with` (at most 4), each a gzipped tar with its own
 `name`, `url`, `sha256` and `size`:
 
-```jsonc
+```jsonc [plugin.json]
 "with": [ { "name": "typescript", "url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
             "sha256": "<64 hex digits>", "size": 4377468 } ]
 ```
@@ -211,17 +211,19 @@ plugin and the project, `~/.local/state/swala/storage/<plugin>/<hash of the fold
 (JDT LS's `-data` workspace). A download entry's `vars` (at most 8, names of `a-z`, `0-9`, `_`, one-line values)
 give `${download.<name>}` in the server's command and settings that system's value, as JDT LS's configuration folder:
 
-```json
+::: code-group
+
+```json [The download]
 "x86_64-linux": { "url": "…", "sha256": "…", "size": 50600952, "format": "tar.gz", "unpack": "all",
   "program": "plugins/org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar", "vars": { "config": "config_linux" } }
 ```
 
-
-
-```json
+```json [The command]
 "runtime": "java",
 "command": ["${runtime}", "-Xmx1G", "-jar", "${package}/plugins/launcher.jar"]
 ```
+
+:::
 
 swala runs it with `$JAVA_HOME/bin/java` when `JAVA_HOME` is an absolute path, else the `java` on `PATH`, each when
 `java --version` says feature release 21 or later (given 2 seconds; Java 8 has no `--version` and is passed over).
@@ -235,7 +237,7 @@ a Java: to pick the Java, set `JAVA_HOME`.
 Instead of `download`, a server can describe a `catalog` that swala asks which build fits when it's offered. The zig
 plugin's, for ZLS, picks the build that matches the Zig on `PATH`:
 
-```json
+```json [plugin.json]
 "catalog": {
   "ask": ["zig", "version"],
   "url": "https://releases.zigtools.org/v1/zls/select-version?zig_version=${answer}&compatibility=only-runtime",
@@ -265,7 +267,7 @@ plugin's, for ZLS, picks the build that matches the Zig on `PATH`:
 A catalog described wrong is left out, warned with what's wrong, and the server is found on `PATH` alone. When the
 `ask` program isn't there, the catalog has no build, or its answer doesn't read, the bar says so. Try Again after a
 signature that didn't hold, or didn't come, asks the catalog afresh. A catalog given by name, as the old
-`"catalog": "zigtools"`, is refused the same way: write the object out.
+`"catalog": "zigtools"`, is refused the same way: write the object out. {removed=0.11.0}
 
 A linter runs when a file opens, when it's saved, or both. Each line of its output (stdout, then stderr) that its
 `pattern` matches is a problem, shown in the Problems panel, the gutter and as an underline like a language server's.
@@ -377,7 +379,7 @@ and the log says why; the plugins in use are logged at the start.
 
 A plugin can declare settings of its own in `contributes.settings`, a small part of JSON Schema:
 
-```json
+```json [plugin.json]
 "settings": {
   "title": "Pets",
   "properties": {
