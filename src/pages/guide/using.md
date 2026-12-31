@@ -367,7 +367,7 @@ environment it was given (it already came through your shell), though trusted fo
 
 A server's `binary` says where its program is and how it runs, over what its `command` says:
 
-```jsonc
+```jsonc [~/.config/swala/config.json]
 "language_servers": {
   "rust": { "binary": { "path": "${userHome}/sdk/bin/rust-analyzer", "args": [], "env": { "RA_LOG": "info" } } },
   "zig": { "binary": { "path": "${workspaceFolder}/tools/zls" } }  // this folder's own zls

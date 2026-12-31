@@ -37,7 +37,7 @@ A theme file starts from `dark` or `light` and changes what it names: the window
 name (the names grammars give code, most general first: `keyword.control.import` falls back to `keyword`).
 `"variant": "light"` or `"dark"` says which of a pair it is; left out, it's what it inherits.
 
-```jsonc
+```jsonc [~/.config/swala/themes/mine.json]
 {
   "inherits": "dark",
   "palette": { "pink": "#f5c2e7" },
@@ -61,7 +61,7 @@ otherwise from swala's palette for its variant, chosen so each normal color read
 the color that matches the background (black on a dark one, white and bright white on a light one) and bright black,
 which is used for dim text. A file's own terminal color under 4.5:1 is logged when the theme loads.
 
-```jsonc
+```jsonc [~/.config/swala/themes/mine.json]
 "terminal": { "background": "#11111b", "red": "#f38ba8", "bright_black": "#585b70" }
 ```
 
@@ -73,7 +73,7 @@ the window's surface and text colors. A region's text is raised, keeping its hue
 `ui.divider` colors the lines between the regions and the dividers you drag (by default the border at half
 opacity; the border under high contrast).
 
-```jsonc
+```jsonc [~/.config/swala/themes/mine.json]
 "ui": {
   "status_bar": { "background": "#007acc", "foreground": "#ffffff" },
   "activity_bar": { "background": "#10141c", "active": "#ffb000" }
@@ -87,7 +87,7 @@ and the folders `folder_src`, `folder_test`, `folder_github`, `folder_node_modul
 takes the language's or tool's own color. Each is raised, keeping its hue, to read at 3:1 on the side bar (4.5:1 under
 high contrast). A plugin's icon set draws its own icons in the muted color.
 
-```jsonc
+```jsonc [~/.config/swala/themes/mine.json]
 "ui": { "icons": { "typescript": "blue", "folder_src": "#42a5f5" } }
 ```
 
@@ -98,7 +98,7 @@ conflict's two sides: green as added lines and blue by default, filled at 18%). 
 are raised to read at 3:1 on the background (4.5:1 under high contrast); a changed line's fill is its color at 18%,
 its changed words at 45% unless set.
 
-```jsonc
+```jsonc [~/.config/swala/themes/mine.json]
 "ui": { "diff": { "added": "#40a02b", "removed": "#d20f39" } }
 ```
 
