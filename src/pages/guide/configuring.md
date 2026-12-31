@@ -188,7 +188,7 @@ isn't JSON is left out whole, and the layers below it still apply.
   "terminal.font_size": null,
   "terminal.line_height": null,        // null: the editor's
   "terminal.profiles": { "fish": { "path": "fish", "args": ["-l"] } },
-  "terminal.default_profile": "fish",  // null: $SHELL
+  "terminal.default_profile": "fish",  // null: $SHELL (Windows: PowerShell, else Windows PowerShell, else Command Prompt)
   "window_zoom": 100,                  // the whole window, 50 to 300%
   "keymap_preset": "vscode",           // vscode, jetbrains or sublime
   "pipe": "off",                       // pipe_selections: off, user, or agents too
@@ -242,8 +242,8 @@ isn't JSON is left out whole, and the layers below it still apply.
 | `terminal.font` | `null` | The integrated terminal's fonts, as `font`; `null` draws it in the editor's font, following it when that changes. A family that isn't installed: the editor's, warned of in the log {since=0.5.0} |
 | `terminal.font_size` | `null` | The terminal's text size, 6 to 72; `null`, the editor's. Ctrl+= and Ctrl+- with the terminal's keys zoom it on its own {since=0.5.0} |
 | `terminal.line_height` | `null` | The terminal's line height, as `line_height`; `null`, the editor's {since=0.10.0} |
-| `terminal.profiles` | `{}` | Programs a terminal can run, by name (at most 128 bytes; a longer one is left out, warned): `path` (absolute, or a name found on `PATH`), `args`, `env` (a `null` value unsets), `cwd`. A higher layer's profile of the same name replaces one below; `null` takes it out. None set: the shells in `/etc/shells` that are installed. A folder's own apply once it's trusted {since=0.5.0} |
-| `terminal.default_profile` | `null` | The profile Ctrl+\` and Ctrl+Shift+\` open; `null`, `$SHELL` (else `/bin/sh`). A folder's own applies once it's trusted {since=0.5.0} |
+| `terminal.profiles` | `{}` | Programs a terminal can run, by name (at most 128 bytes; a longer one is left out, warned): `path` (absolute, or a name found on `PATH`), `args`, `env` (a `null` value unsets), `cwd`. A higher layer's profile of the same name replaces one below; `null` takes it out. None set: the shells in `/etc/shells` that are installed; on Windows, PowerShell, Windows PowerShell, Command Prompt and Git Bash where they are {since=0.13.0}. A folder's own apply once it's trusted {since=0.5.0} |
+| `terminal.default_profile` | `null` | The profile Ctrl+\` and Ctrl+Shift+\` open; `null`, `$SHELL` (else `/bin/sh`); on Windows, PowerShell, else Windows PowerShell, else Command Prompt {since=0.13.0}. A folder's own applies once it's trusted {since=0.5.0} |
 | `window_zoom` | `100` | The whole window's zoom in percent, 50 to 300; Ctrl+Shift+= and Ctrl+Shift+- zoom it for the run {since=0.3.0} |
 | `icon_set` | `""` | File icons: `""` for swala's own, or a plugin's icon set, `"<plugin>:<set>"` or the set's name alone while one plugin has it ([Plugins](/guide/plugins)); where the set has no icon for a file, swala's is drawn {since=0.4.0} |
 | `keymap_preset` | `"vscode"` | Which editor's keys swala starts from: `vscode`, `jetbrains` or `sublime` ([Keymap presets](/guide/keys#keymap-presets)); keymap.json goes over them, edited by hand or on the settings' [Keyboard Shortcuts](/guide/keys#keyboard-shortcuts) page {since=0.3.0} |
