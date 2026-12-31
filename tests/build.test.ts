@@ -183,12 +183,12 @@ test("every page's JSON-LD parses; each docs page has its breadcrumb trail, in i
   }
 })
 
-test('the home and install pages say swala is a free Linux developer application and where to get it', () => {
+test('the home and install pages say swala is a free developer application for Linux and Windows and where to get it', () => {
   for (const route of ['', 'guide/install']) {
     const app = jsonLdOf(htmlOf(route)).find((d) => d['@type'] === 'SoftwareApplication')
     assert.ok(app, `${route}: no SoftwareApplication`)
     assert.equal(app.applicationCategory, 'DeveloperApplication')
-    assert.equal(app.operatingSystem, 'Linux')
+    assert.equal(app.operatingSystem, 'Linux, Windows 10, Windows 11')
     assert.equal(app.downloadUrl, 'https://github.com/forinda/swala/releases/latest')
     assert.equal(app.offers.price, '0')
   }
