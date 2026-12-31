@@ -110,7 +110,8 @@ by a test.
   blink and its pace, and the double-click time. For a theme that follows the desktop (`default`, or a theme with
   both variants), the desktop's light or dark color scheme picks which variant is drawn, switched while swala runs;
   `dark` and `light` stay as they are ([Themes](#themes)).
-- **Started with no file** (the launcher with nothing chosen), swala opens an untitled document. Ctrl+S asks where
+- **Started with no file** (the launcher with nothing chosen), swala shows its Welcome tab, with no folder open.
+- **A new file** (Ctrl+N, File › New) is an untitled document. Ctrl+S asks where
   to save it in the desktop's own save dialog (the FileChooser portal); from then on it's that file. Without the
   portal, or when the dialog or the save fails, a bar above the text says why; the text stays. While it has
   changes, a project search result doesn't take its place: swala asks you to save it first.
@@ -118,8 +119,8 @@ by a test.
   changed files, those project search opened too. Cancel or Escape keeps the window; Discard closes it; Save saves
   every changed file (an untitled one through the save dialog) and then closes. A save that fails says why in the
   bar above the text and the window stays. With nothing unsaved the window closes at once.
-- **Several files** (chosen in a file manager): swala opens the first and a bar above the text names the others,
-  which screen readers read as a status. Its close button or Escape in the text closes it.
+- **Several files** (chosen in a file manager, or named on the command line): swala opens them all in tabs, the first
+  shown; those it couldn't open are named in the window.
 - **Window size:** at least 240 by 120 pixels, so the find bar's controls stay inside.
 - **No Wayland session?** swala opens on the X server `DISPLAY` names (zui v0.13; `ZUI_BACKEND=x11` or `wayland`
   forces one). With neither, it says what's missing, on stderr, and exits with status 1: `XDG_RUNTIME_DIR` not set

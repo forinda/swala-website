@@ -90,8 +90,9 @@ gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor  # if the icon doesn't 
 
 That puts swala in your desktop's app launcher with its logo (`share/applications/io.github.forinda.swala.desktop`,
 `share/icons/hicolor/scalable/apps/io.github.forinda.swala.svg`), and its windows show the logo in the task bar.
-Started from the launcher with no file, swala shows its Welcome tab. Opening several files from a file manager opens
-them all in tabs, the first shown, and says in the window which it couldn't open.
+Started from the launcher with no file, swala shows its Welcome tab {since=0.3.0} (v0.1.0 and v0.2.0 opened an untitled
+document). Opening several files from a file manager opens them all in tabs, the first shown, and says in the window
+which it couldn't open {since=0.2.0} (v0.1.0 opened the first).
 
 ## Windows
 

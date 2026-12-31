@@ -32,7 +32,7 @@ you close it (its × or Escape in the text).
 
 ```sh
 swala                 # the Welcome tab, no folder open
-swala notes.md        # a file (several: the first, the rest named in the window)
+swala notes.md        # a file (several: each in a tab, the first shown)
 swala ~/code/app      # a folder: the project (File › Open Folder… changes it while swala runs)
 swala .               # the folder you're in, as the project
 swala -- -notes.md    # a file whose name starts with -
@@ -367,12 +367,21 @@ environment it was given (it already came through your shell), though trusted fo
 
 A server's `binary` says where its program is and how it runs, over what its `command` says:
 
+::: code-group
+
 ```jsonc [~/.config/swala/config.json]
 "language_servers": {
-  "rust": { "binary": { "path": "${userHome}/sdk/bin/rust-analyzer", "args": [], "env": { "RA_LOG": "info" } } },
-  "zig": { "binary": { "path": "${workspaceFolder}/tools/zls" } }  // this folder's own zls
+  "rust": { "binary": { "path": "${userHome}/sdk/bin/rust-analyzer", "args": [], "env": { "RA_LOG": "info" } } }
 }
 ```
+
+```jsonc [.swala/config.json]
+"language_servers": {
+  "zig": { "binary": { "path": "${workspaceFolder}/tools/zls" } }  // this folder's own zls, once it's trusted
+}
+```
+
+:::
 
 Set alone in a layer, `binary` is laid over the server a lower layer (or a plugin) sets; with none below, it's left out. The
 program is, first to last: `binary.path` (a folder's own, once you trust it, then yours), the program found on the
