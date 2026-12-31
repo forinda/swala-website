@@ -2,7 +2,7 @@
 title: "Troubleshooting"
 description: "What to do when swala doesn't start or something goes wrong."
 group: "Start"
-order: 3
+order: 2
 ---
 
 # Troubleshooting
