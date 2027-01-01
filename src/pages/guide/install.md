@@ -115,12 +115,11 @@ Your settings are in `%APPDATA%\swala` (`config.json`, keymaps, themes, plugins)
 folders, unsaved text) and caches in `%LOCALAPPDATA%\swala`.
 
 ::: info Not on Windows yet
-The debugger, agents, screen readers (zui has no UI Automation yet), an installer. Each says so when you reach for
-it.
+Agents, screen readers (zui has no UI Automation yet), an installer. Each says so when you reach for it.
 :::
 
-The terminal runs on Windows {since=0.13.0} (Windows 10 version 1809 or later); Run File, tasks, tests and Run
-lenses still need Linux.
+The terminal runs on Windows {since=0.13.0} (Windows 10 version 1809 or later), and so do the debugger, Run File,
+tasks, tests and Run lenses ([Running and debugging](/guide/running) says what's different there).
 
 Language servers run on Windows {since=0.13.0}, though a big file reaches one in a few seconds for now (about 3 s a
 megabyte).
