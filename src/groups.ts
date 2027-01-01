@@ -17,6 +17,8 @@ export const groups = {
   guide: [
     // Getting it running and using it.
     { title: 'Start', icon: 'rocket' },
+    // What's in the editor, page by page.
+    { title: 'Using swala', icon: 'layers' },
     // Keys, and the commands they run.
     { title: 'Keys and commands', icon: 'terminal' },
     // Settings, themes and plugins.
