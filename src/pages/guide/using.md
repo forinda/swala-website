@@ -400,11 +400,15 @@ side, each named by its number and the shell or the title the program set, with 
 closes the one selected). Kill Terminal (`kill_terminal`) closes the active one, its shell hung up. A terminal runs
 your `$SHELL` (else `/bin/sh`) in the folder open, or your home folder, in the environment language servers get (your
 login shell's, the folder's, then `env` from config.json), with `TERM=xterm-256color`, `COLORTERM=truecolor` and
-`TERM_PROGRAM=swala`.
+`TERM_PROGRAM=swala`. On Windows {since=0.13.0} (10 version 1809 or later) it runs PowerShell (`pwsh.exe` on `PATH`,
+else PowerShell 7's own folder), else Windows PowerShell, else Command Prompt (`%COMSPEC%`, else
+`%SystemRoot%\System32\cmd.exe`), without `TERM`; with no folder open it starts in `%USERPROFILE%`.
 
 **Profiles:** `terminal.profiles` in config.json names other programs a terminal can run (fish, a `nix develop`
 shell, a container's), and `terminal.default_profile` the one Ctrl+\` and Ctrl+Shift+\` open. With none set, the shells
-`/etc/shells` lists that are installed are offered (never written into config.json). Terminal: Create New Terminal
+`/etc/shells` lists that are installed are offered (never written into config.json); on Windows, PowerShell, Windows
+PowerShell, Command Prompt and Git Bash (`%ProgramFiles%\Git\bin\bash.exe`, as a login shell) where they are. A
+profile can't run a `.bat` or `.cmd` file itself: run `cmd.exe` with `/c` and the file. Terminal: Create New Terminal
 (With Profile)… (`new_terminal_with_profile`) picks one in the palette; its tab shows the profile's name beside the
 title the program sets. A profile whose program isn't there is said, and nothing runs in its place. A folder's own
 profiles (`.swala/config.json`) apply once the folder is trusted, as language servers do.
