@@ -115,9 +115,12 @@ Your settings are in `%APPDATA%\swala` (`config.json`, keymaps, themes, plugins)
 folders, unsaved text) and caches in `%LOCALAPPDATA%\swala`.
 
 ::: info Not on Windows yet
-Language servers, the terminal, the debugger, agents, screen readers (zui has no UI Automation yet), an installer.
-Each says so when you reach for it.
+The terminal, the debugger, agents, screen readers (zui has no UI Automation yet), an installer. Each says so when
+you reach for it.
 :::
+
+Language servers run on Windows {since=0.13.0}, though a big file reaches one in a few seconds for now (about 3 s a
+megabyte).
 
 Grammar plugins load on Windows {since=0.13.0}: a `.dll` each, tried first in a child as on Linux.
 
