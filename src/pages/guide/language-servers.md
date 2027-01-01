@@ -62,13 +62,15 @@ For TypeScript and JavaScript files the status bar shows the TypeScript in use, 
 press it or run `select_typescript_version` from the palette: swala's, the project's, or TypeScript 7. The choice is
 saved in the folder's `.swala/config.json` and its servers restart with it.
 
-An untrusted folder can't choose, and runs swala's own TypeScript rather than the project's.
+An untrusted folder can't choose, and runs swala's own TypeScript rather than the project's. A `language_servers`
+entry in your own config.json replaces that server and runs the `command` you set, trusted folder or not.
 
 ## The environment servers start in
 
-Servers start in your login shell's environment, so direnv, mise or asdf apply. Started from the desktop, swala asks
+On Linux and macOS, servers start in your login shell's environment, so direnv, mise or asdf apply. Started from the desktop, swala asks
 `$SHELL -l -i` for it, with `SWALA_RESOLVING_ENVIRONMENT=1` set so your rc files can skip slow setup. Started from a
-terminal, swala keeps the environment it was given. Each folder you trust is asked too.
+terminal, swala keeps the environment it was given. Each folder you trust is asked too. On Windows no shell is
+asked: servers get the environment swala started with.
 
 `env` in `config.json` adds or unsets variables on top.
 
