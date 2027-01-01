@@ -115,9 +115,23 @@ Your settings are in `%APPDATA%\swala` (`config.json`, keymaps, themes, plugins)
 folders, unsaved text) and caches in `%LOCALAPPDATA%\swala`.
 
 ::: info Not on Windows yet
-Language servers, formatters' and linters' plugins, the terminal, the debugger, agents, grammar plugins, `--remote`
-and `--wait`, screen readers (zui has no UI Automation yet), an installer. Each says so when you reach for it.
+The debugger, agents, screen readers (zui has no UI Automation yet), an installer. Each says so when you reach for
+it.
 :::
+
+The terminal runs on Windows {since=0.13.0} (Windows 10 version 1809 or later); Run File, tasks, tests and Run
+lenses still need Linux.
+
+Language servers run on Windows {since=0.13.0}, though a big file reaches one in a few seconds for now (about 3 s a
+megabyte).
+
+Grammar plugins load on Windows {since=0.13.0}: a `.dll` each, tried first in a child as on Linux.
+
+Formatters and linters from plugins run on Windows {since=0.13.0}, found on `PATH` with `PATHEXT` as cmd.exe finds
+them.
+
+`--remote` and `--wait` work on Windows {since=0.13.0} (Windows 10 1803 or later). git for Windows takes swala as its
+editor with `git config --global core.editor "'C:/path/to/swala.exe' --wait"`.
 
 swala comes with JSON, Markdown and Zig colors and no language servers or composers: those are plugins from the
 [index](/guide/plugins#language-plugins), offered when you open a file that needs one (with no network, none is

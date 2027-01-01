@@ -7,11 +7,10 @@ order: 6
 
 # Terminal
 
-swala has a terminal in the bottom panel. It runs your `$SHELL` (else `/bin/sh`) in the folder you have open, with the environment language servers get.
+swala has a terminal in the bottom panel. It runs your shell in the folder you have open (your home folder with none), with the environment language servers get.
 
-::: info
-The terminal works on Linux only.
-:::
+- Linux: your `$SHELL`, else `/bin/sh`.
+- Windows {since=0.13.0} (10 version 1809 or later): PowerShell (`pwsh.exe` on `PATH`, else PowerShell 7's own folder), else Windows PowerShell, else Command Prompt (`%COMSPEC%`, else `%SystemRoot%\System32\cmd.exe`). Its home folder is `%USERPROFILE%`.
 
 ## Opening a terminal
 
@@ -28,7 +27,7 @@ With two or more, the terminals are listed down the panel's right side. Close on
 
 ## Profiles
 
-A profile is another program a terminal can run, such as fish or a `nix develop` shell. Set them in `terminal.profiles` and the default in `terminal.default_profile` (see [configuring](/guide/configuring)). With none set, swala offers the shells `/etc/shells` lists.
+A profile is another program a terminal can run, such as fish or a `nix develop` shell. Set them in `terminal.profiles` and the default in `terminal.default_profile` (see [configuring](/guide/configuring)). With none set, swala offers the shells `/etc/shells` lists; on Windows, PowerShell, Windows PowerShell, Command Prompt and Git Bash (`%ProgramFiles%\Git\bin\bash.exe`, as a login shell) where they are. A profile can't run a `.bat` or `.cmd` file itself: run `cmd.exe` with `/c` and the file.
 
 Open one with Terminal: Create New Terminal (With Profile)… (`new_terminal_with_profile`) or the strip's New Terminal with Profile dropdown.
 
