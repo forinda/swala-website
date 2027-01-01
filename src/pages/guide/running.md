@@ -9,7 +9,7 @@ order: 5
 
 swala can run the file you're editing, run entry points and tests from above their code, run the project's tasks,
 and debug a program with breakpoints. Everything here runs the project's code, so it works only in a
-[trusted folder](/guide/using). It all works on Linux and Windows {since=0.13.0}. On Windows, shell commands run through cmd.exe.
+[trusted folder](/guide/using), but for a plugin's own debug configurations (Debug the file), which start either way. It all works on Linux and Windows {since=0.13.0}. On Windows, shell commands run through cmd.exe.
 
 ## Running code
 
