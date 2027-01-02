@@ -128,7 +128,8 @@ megabyte).
 Grammar plugins load on Windows {since=0.12.0}: a `.dll` each, tried first in a child as on Linux.
 
 Formatters and linters from plugins run on Windows {since=0.12.0}, found on `PATH` with `PATHEXT` as cmd.exe finds
-them.
+them. A `PATH` folder on a share (`\\host\share`) is passed over {since=0.13.0}: reaching one sends your Windows
+credentials to its host. A mapped drive letter works.
 
 `--remote` and `--wait` work on Windows {since=0.12.0} (Windows 10 1803 or later). git for Windows takes swala as its
 editor with `git config --global core.editor "'C:/path/to/swala.exe' --wait"`.
