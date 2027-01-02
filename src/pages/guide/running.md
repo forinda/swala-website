@@ -9,7 +9,7 @@ order: 5
 
 swala can run the file you're editing, run entry points and tests from above their code, run the project's tasks,
 and debug a program with breakpoints. Everything here runs the project's code, so it works only in a
-[trusted folder](/guide/using), but for a plugin's own debug configurations (Debug the file), which start either way. It all works on Linux and Windows {since=0.13.0}. On Windows, shell commands run through cmd.exe.
+[trusted folder](/guide/using), but for a plugin's own debug configurations (Debug the file), which start either way. It all works on Linux and Windows {since=0.12.0}. On Windows, shell commands run through cmd.exe.
 
 ## Running code
 
@@ -158,7 +158,7 @@ channel. **Stop Debugging** ends the session.
 
 Good to know:
 - One session runs at a time.
-- Debugging works on Linux and Windows {since=0.13.0}, with a debugger swala starts or one listening on a port (`debugServer`).
+- Debugging works on Linux and Windows {since=0.12.0}, with a debugger swala starts or one listening on a port (`debugServer`).
 - Only you can start a debugger, never an agent. Agents can set a breakpoint's condition or log message, or add a
   watch, only in a trusted folder.
 

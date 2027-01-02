@@ -10,7 +10,7 @@ order: 6
 swala has a terminal in the bottom panel. It runs your shell in the folder you have open (your home folder with none), with the environment language servers get.
 
 - Linux: your `$SHELL`, else `/bin/sh`.
-- Windows {since=0.13.0} (10 version 1809 or later): PowerShell (`pwsh.exe` on `PATH`, else PowerShell 7's own folder), else Windows PowerShell, else Command Prompt (`%COMSPEC%`, else `%SystemRoot%\System32\cmd.exe`). Its home folder is `%USERPROFILE%`.
+- Windows {since=0.12.0} (10 version 1809 or later): PowerShell (`pwsh.exe` on `PATH`, else PowerShell 7's own folder), else Windows PowerShell, else Command Prompt (`%COMSPEC%`, else `%SystemRoot%\System32\cmd.exe`). Its home folder is `%USERPROFILE%`.
 
 ## Opening a terminal
 
