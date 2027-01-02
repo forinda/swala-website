@@ -189,7 +189,7 @@ with its description and a JSON Schema of its arguments.
 ## Driving it from outside
 
 The first swala to start serves its commands on a Unix socket (`$XDG_RUNTIME_DIR/swala.sock`, or `SWALA_SOCKET`),
-only you can connect to. On Windows {since=0.13.0} it's `%LOCALAPPDATA%\swala\swala.sock` by default (`SWALA_SOCKET` there too), its permissions yours
+only you can connect to. On Windows {since=0.12.0} it's `%LOCALAPPDATA%\swala\swala.sock` by default (`SWALA_SOCKET` there too), its permissions yours
 alone; a swala run as administrator doesn't serve one (your other programs could drive it), nor one in a folder others
 can reach into. `swala --remote` sends one:
 

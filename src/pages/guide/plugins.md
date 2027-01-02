@@ -337,7 +337,7 @@ a missing symbol, an ABI the runtime doesn't take), or whose highlights query do
 `lexer` rules instead, and the log says why; so is one that crashed swala last time, and every one in a static
 musl build of swala, which can't load libraries (the releases link glibc and load them). A grammar with a language's
 name swala or an earlier plugin has already is left out. Grammars are native code running inside swala: only
-plugins in the folders above are loaded, never a project's own. On Linux and Windows {since=0.13.0} each grammar library is tried first in a
+plugins in the folders above are loaded, never a project's own. On Linux and Windows {since=0.12.0} each grammar library is tried first in a
 child process of its own, `swala --plugin probe <library> <symbol>` with its queries on stdin: loaded, its language
 function called, its ABI checked, its queries compiled and a sample parsed, within 2 seconds. Only one that passes is
 loaded into swala; one that fails, crashes or hangs is colored by its `lexer` rules, said once in the window and in
